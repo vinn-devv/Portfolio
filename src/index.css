@@ -183,10 +183,6 @@
         min-height: 620px;
         margin-top: -96px;
       }
-      #lanyard {
-        position: absolute;
-        inset: 0;
-      }
       .ll {
         overflow: hidden;
         margin-bottom: 14px;
@@ -500,12 +496,19 @@
         transform: none;
         filter: none;
       }
+      .sp {
+        position: relative;
+        min-height: 620px;
+        height: 72vh;
+        max-height: 760px;
+      }
       #lanyard {
-        position: fixed;
+        position: absolute;
         inset: 0;
-        z-index: 45;
-        pointer-events: none;
-
+        z-index: 1;
+      }
+      #lanyard .lanyard {
+        pointer-events: auto;
       }
       #lanyard canvas {
         touch-action: pan-y;
@@ -559,7 +562,11 @@
           gap: 10px;
         }
         .sp {
-          display: none;
+          display: block;
+          min-height: 460px;
+          height: 58vh;
+          max-height: 560px;
+          margin-top: 8px;
         }
         .hero {
           grid-template-columns: 1fr;

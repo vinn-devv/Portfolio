@@ -622,3 +622,10 @@
           filter: none;
         }
       }
+
+/* React marquee tracks retain the original portfolio's two-row motion. */
+#loops .tr { animation: skill-marquee 42s linear infinite; }
+#loops .ll.reverse .tr { animation-direction: reverse; }
+#loops .ll:hover .tr { animation-play-state: paused; }
+@keyframes skill-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { #loops .tr { animation: none; } }

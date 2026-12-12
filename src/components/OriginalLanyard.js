@@ -445,8 +445,10 @@ export function initOriginalLanyard(host, root) {
       }
       pos.needsUpdate = uvs.needsUpdate = true;
       const a = Math.atan2(P[N].x - q.x, P[N].y - q.y);
-      G.position.set(q.x, q.y, 0);
       G.rotation.z = -a;
+      // q is the rope endpoint and must sit at the card's top attachment ring,
+      // not at the card's center. Offset the card pivot so the ring meets the rope.
+      G.position.set(q.x - D * Math.sin(a), q.y - D * Math.cos(a), 0);
       G.rotation.y = flip + Math.sin(time * 0.8) * 0.1 * (breeze * 2);
       LG.rotation.x = Math.sin(time * 1.1) * 0.05;
       clip.position.set(anchor.x, anchor.y, 0);

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 
 type Skill = [string, string, string]
 
@@ -63,7 +64,7 @@ export default function App() {
     <div id="lanyard" aria-hidden="true" />
     <nav><div className="nav">
       <a href="#home" className="logo" onClick={closeMenu}>renzo<i>.dev</i></a>
-      <div className="nav-actions"><div className={`links ${menuOpen ? 'open' : ''}`} id="links">
+      <div className="nav-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}><div className={`links ${menuOpen ? 'open' : ''}`} id="links">
         <a href="#about" onClick={closeMenu}>About</a><a href="#skills" onClick={closeMenu}>Skills</a><a href="#projects" onClick={closeMenu}>Projects</a><a href="#contact" onClick={closeMenu}>Contact</a>
         <button className="btn-i" aria-label="Toggle light and dark mode" onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}>
           <svg className="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -74,11 +75,11 @@ export default function App() {
     <main>
       <section id="home" className="hero"><div>
         <p className="mono rv">BSIT · 2ND YEAR · PHILIPPINES</p>
-        <h1 className="rv" style={{ '--d': '0.1s' } as React.CSSProperties}>Hi, I’m Renzo.</h1>
-        <p className="lead rv" style={{ '--d': '0.2s' } as React.CSSProperties}>An Information Technology student focused on web development and building practical software applications.</p>
-        <p className="mono rv" id="about" style={{ '--d': '0.28s', marginTop: 36 } as React.CSSProperties}>ABOUT ME</p>
-        <p className="about-t rv" style={{ '--d': '0.32s' } as React.CSSProperties}>I am an Information Technology student specializing in web development, building practical web and mobile applications as I work toward a career in software engineering.</p>
-        <div className="cta rv" style={{ '--d': '0.4s' } as React.CSSProperties}><a className="b p" href="#projects">Explore projects</a><a className="b" href="https://github.com/vinn-devv" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a className="b" href="https://www.linkedin.com/in/renzo-dev/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+        <h1 className="rv" style={{ '--d': '0.1s' } as CSSProperties}>Hi, I’m Renzo.</h1>
+        <p className="lead rv" style={{ '--d': '0.2s' } as CSSProperties}>An Information Technology student focused on web development and building practical software applications.</p>
+        <p className="mono rv" id="about" style={{ '--d': '0.28s', marginTop: 36 } as CSSProperties}>ABOUT ME</p>
+        <p className="about-t rv" style={{ '--d': '0.32s' } as CSSProperties}>I am an Information Technology student specializing in web development, building practical web and mobile applications as I work toward a career in software engineering.</p>
+        <div className="cta rv" style={{ '--d': '0.4s' } as CSSProperties}><a className="b p" href="#projects">Explore projects</a><a className="b" href="https://github.com/vinn-devv" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a className="b" href="https://www.linkedin.com/in/renzo-dev/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
       </div><div className="sp" aria-hidden="true" /></section>
       <section id="skills"><div className="sh rv"><div><p className="mono">01 / SKILLS</p><h2>Technical skills</h2></div><p className="mono">18 TECHNOLOGIES</p></div><div id="loops" className="rv"><SkillTrack items={skills.slice(0, 9)} /><SkillTrack items={skills.slice(9)} reverse /></div></section>
       <section id="projects"><div className="sh rv"><div><p className="mono">02 / PROJECTS</p><h2>Selected projects</h2></div><p className="mono">GITHUB / VINN-DEVV</p></div>

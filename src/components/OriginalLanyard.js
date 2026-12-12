@@ -489,7 +489,6 @@ export function initOriginalLanyard(host, root) {
       ray.setFromCamera(pt, cam);
     };
     const pick = () => {
-      if (fade < 0.2) return false;
       G.updateMatrixWorld();
       return ray.intersectObjects([body, front, back], false).length > 0;
     };
@@ -538,11 +537,40 @@ export function initOriginalLanyard(host, root) {
       "touchstart",
       (e) => {
         if (e.touches.length !== 1) return;
-        toRay(e.touches[0]);
-        if (pick()) e.preventDefault();
+        const touch = e.touches[0];
+        toRay(touch);
+        if (!pick()) return;
+        e.preventDefault();
+        ray.ray.intersectPlane(pl, hit);
+        grab = {
+          o: new T.Vector2(q.x - hit.x, q.y - hit.y),
+          t: q.clone(),
+          m: 0,
+          x: touch.clientX,
+          y: touch.clientY,
+          tm: performance.now(),
+        };
+        cv.style.pointerEvents = "auto";
+        cv.style.cursor = "grabbing";
       },
       { passive: false },
     );
+    addEventListener(
+      "touchmove",
+      (e) => {
+        if (!grab || e.touches.length !== 1) return;
+        e.preventDefault();
+        const touch = e.touches[0];
+        toRay(touch);
+        ray.ray.intersectPlane(pl, hit);
+        grab.t.set(hit.x + grab.o.x, hit.y + grab.o.y);
+        if (Math.hypot(touch.clientX - grab.x, touch.clientY - grab.y) > 6)
+          grab.m = 1;
+      },
+      { passive: false },
+    );
+    addEventListener("touchend", up);
+    addEventListener("touchcancel", up);
     let raf = 0,
       last = 0,
       acc = 0;

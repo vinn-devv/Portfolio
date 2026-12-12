@@ -62,7 +62,7 @@ export default function App() {
 
   return <>
     <div id="bar" />
-    <div id="lanyard" aria-hidden="true"><Lanyard frontImage="https://github.com/vinn-devv.png" backImage="https://github.com/vinn-devv.png" strapImage={undefined} size={0.62} anchor="center" interactive={false} style={{ width: "100%", height: "100%" }} /></div>
+    
     <nav><div className="nav">
       <a href="#home" className="logo" onClick={closeMenu}>renzo<i>.dev</i></a>
       <div className="nav-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}><div className={`links ${menuOpen ? 'open' : ''}`} id="links">
@@ -81,7 +81,7 @@ export default function App() {
         <p className="mono rv" id="about" style={{ '--d': '0.28s', marginTop: 36 } as CSSProperties}>ABOUT ME</p>
         <p className="about-t rv" style={{ '--d': '0.32s' } as CSSProperties}>I am an Information Technology student specializing in web development, building practical web and mobile applications as I work toward a career in software engineering.</p>
         <div className="cta rv" style={{ '--d': '0.4s' } as CSSProperties}><a className="b p" href="#projects">Explore projects</a><a className="b" href="https://github.com/vinn-devv" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a className="b" href="https://www.linkedin.com/in/renzo-dev/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
-      </div><div className="sp" aria-hidden="true" /></section>
+      </div><div className="sp"><div id="lanyard"><Lanyard frontImage="/id-card-front.svg" backImage="/id-card-back.svg" strapImage="/github-strap.svg" size={0.68} anchor="center" strapLength={0.42} strapColor="#171717" interactive={true} style={{ width: "100%", height: "100%" }} /></div></div></section>
       <section id="skills"><div className="sh rv"><div><p className="mono">01 / SKILLS</p><h2>Technical skills</h2></div><p className="mono">18 TECHNOLOGIES</p></div><div id="loops" className="rv"><SkillTrack items={skills.slice(0, 9)} /><SkillTrack items={skills.slice(9)} reverse /></div></section>
       <section id="projects"><div className="sh rv"><div><p className="mono">02 / PROJECTS</p><h2>Selected projects</h2></div><p className="mono">GITHUB / VINN-DEVV</p></div>
         <article className="card feat rv"><div className="txt"><p className="mono">FEATURED</p><h3>Gastador</h3><p>Android-first, local-first allowance and expense tracker for Filipino college students. Tracks available-to-spend balance, expenses, categories, history and insights, with on-device receipt scanning.</p><div className="chips" style={{ marginTop: 18 }}><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Expo Router</span><span>SQLite</span></div><div className="row"><a className="b p" href="https://github.com/vinn-devv/gastador" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></div><div className="vis" aria-hidden="true" /></article>

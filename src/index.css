@@ -10,6 +10,26 @@
         padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
+      html {
+        scrollbar-color: var(--mut) var(--bg);
+        scrollbar-width: thin;
+      }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: var(--bg); }
+      ::-webkit-scrollbar-thumb {
+        background: var(--mut);
+        border: 3px solid var(--bg);
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover { background: var(--fg); }
+      .theme-wipe {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        pointer-events: none;
+      }
+      .theme-wipe.light { background: #fff; }
+      .theme-wipe.dark { background: #000; }
       :root[data-theme="light"] {
         --bg: #fff;
         --fg: #000;

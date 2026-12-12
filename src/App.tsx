@@ -25,6 +25,7 @@ function SkillTrack({ items, reverse = false }: { items: Skill[]; reverse?: bool
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [wipe, setWipe] = useState<'light' | 'dark' | null>(null)
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark' } catch { return 'dark' }
   })
@@ -45,6 +46,30 @@ export default function App() {
     observer.observe(hero)
     return () => observer.disconnect()
   }, [])
+
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    setWipe(next)
+    if (next === 'light') setTheme(next)
+    requestAnimationFrame(() => {
+      const layer = document.getElementById('theme-wipe')
+      if (!layer) return
+      const from = next === 'light' ? 0 : radius
+      const to = next === 'light' ? radius : 0
+      const animation = layer.animate([
+        { clipPath: `circle(${from}px at ${x}px ${y}px)` },
+        { clipPath: `circle(${to}px at ${x}px ${y}px)` },
+      ], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 760, easing: 'cubic-bezier(.7,0,.2,1)' })
+      animation.onfinish = () => {
+        if (next === 'dark') setTheme(next)
+        setWipe(null)
+      }
+    })
+  }
 
   useEffect(() => {
     const host = document.getElementById('lanyard')
@@ -77,13 +102,14 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false)
 
   return <>
+    {wipe && <div id="theme-wipe" className={`theme-wipe ${wipe}`} aria-hidden="true" />}
     <div id="bar" />
     <div id="lanyard" aria-hidden="true" />
     <nav><div className="nav">
       <a href="#home" className="logo" onClick={closeMenu}>renzo<i>.dev</i></a>
       <div className="nav-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}><div className={`links ${menuOpen ? 'open' : ''}`} id="links">
         <a href="#about" onClick={closeMenu}>About</a><a href="#skills" onClick={closeMenu}>Skills</a><a href="#projects" onClick={closeMenu}>Projects</a><a href="#contact" onClick={closeMenu}>Contact</a>
-        <button className="btn-i" aria-label="Toggle light and dark mode" onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}>
+        <button className="btn-i" aria-label="Toggle light and dark mode" onClick={toggleTheme}>
           <svg className="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg className="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
@@ -91,7 +117,7 @@ export default function App() {
     </div></nav>
     <main>
       <section id="home" className="hero"><div>
-        <p className="mono rv">BSIT · 2ND YEAR · PHILIPPINES</p>
+        <p className="mono rv">WEB DEVELOPER · VINN-DEVV</p>
         <h1 className="rv" style={{ '--d': '0.1s' } as CSSProperties}>Hi, I’m Renzo.</h1>
         <p className="lead rv" style={{ '--d': '0.2s' } as CSSProperties}>An Information Technology student focused on web development and building practical software applications.</p>
         <p className="mono rv" id="about" style={{ '--d': '0.28s', marginTop: 36 } as CSSProperties}>ABOUT ME</p>

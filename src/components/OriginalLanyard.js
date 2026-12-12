@@ -234,38 +234,40 @@ export function initOriginalLanyard(host, root) {
     function paintFront() {
       const g = fr.c.getContext("2d"),
         d = cur.d,
-        card = d ? "#f3f3f1" : "#0b0b0b",
-        ink = d ? "#0a0a0a" : "#fafafa",
-        mut = d ? "#6e6e6e" : "#9b9b9b";
+        card = d ? "#080808" : "#f5f5f5",
+        ink = d ? "#f5f5f5" : "#080808",
+        mut = d ? "#aaa" : "#555";
       g.fillStyle = card;
       g.fillRect(0, 0, CW, CH);
-      g.textAlign = "right";
-      g.fillStyle = mut;
-      g.font = '400 26px "JetBrains Mono",monospace';
-      g.fillText("@vinn-devv", 572, 158);
       g.save();
-      rp(g, 68, 205, 504, 455, 30);
+      g.translate(92, 0);
+      g.rotate(-Math.PI / 2);
+      g.textAlign = "left";
+      g.fillStyle = d ? "#777" : "#dedede";
+      g.font = '700 190px "Space Grotesk",sans-serif';
+      g.fillText("vinn", -665, 75);
+      g.restore();
+      g.fillStyle = d ? "#111" : "#e8e8e8";
+      g.fillRect(110, 110, 462, 550);
+      g.save();
+      rp(g, 110, 110, 462, 550, 24);
       g.clip();
-      g.fillStyle = "#fff";
-      g.fillRect(68, 205, 504, 455);
-      if (ph.naturalWidth)
-        g.drawImage(ph, 0, 0, ph.width, ph.height * 0.9, 68, 205, 504, 455);
+      g.fillStyle = card;
+      g.fillRect(110, 110, 462, 550);
+      if (ph.naturalWidth) {
+        g.filter = "grayscale(1) contrast(1.14)";
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = "high";
+        g.drawImage(ph, 0, 0, ph.width, ph.height, 110, 110, 462, 550);
+        g.filter = "none";
+      }
       g.restore();
       g.textAlign = "left";
       g.fillStyle = ink;
-      g.font = '700 74px "Space Grotesk",sans-serif';
-      g.fillText("Renzo", 68, 748);
+      g.font = '700 68px "Space Grotesk",sans-serif';
+      g.fillText("Renzo Cabaya", 110, 738);
       g.fillStyle = mut;
-      g.font = '400 30px "Space Grotesk",sans-serif';
-      g.fillText("Web Developer", 68, 793);
-      g.fillStyle = d ? "#d4d4d1" : "#2a2a2a";
-      g.fillRect(68, 818, 504, 2);
-      g.fillStyle = mut;
-      g.font = '400 22px "JetBrains Mono",monospace';
-      g.fillText("BSIT · 2ND YEAR", 68, 860);
-      g.textAlign = "right";
-      g.fillText("PHILIPPINES", 572, 860);
-      g.textAlign = "left";
+      g.fillRect(110, 770, 462, 3);
       fr.t.needsUpdate = true;
     }
     function paintBack(t) {

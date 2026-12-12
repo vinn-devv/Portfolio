@@ -504,18 +504,23 @@
         overflow: visible;
       }
       #lanyard {
-        position: absolute;
-        top: -170px;
-        right: 0;
-        bottom: -90px;
-        left: 0;
-        z-index: 2;
-        overflow: visible;
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 180ms ease, visibility 180ms ease;
       }
-      #lanyard .lanyard {
-        pointer-events: auto;
+      #lanyard[data-visible="true"] {
+        opacity: 1;
+        visibility: visible;
       }
       #lanyard canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
         touch-action: pan-y;
       }
       .sh {

@@ -80,7 +80,7 @@ export function initOriginalLanyard(host, root) {
     const st = new T.CanvasTexture(sc);
     st.colorSpace = T.SRGBColorSpace;
     st.wrapT = T.RepeatWrapping;
-    st.repeat.set(1, 5);
+    st.repeat.set(1, 1);
     const fm = new T.MeshPhysicalMaterial({
       map: fr.t,
       roughness: 0.4,

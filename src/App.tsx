@@ -62,7 +62,7 @@ export default function App() {
 
   return <>
     <div id="bar" />
-    <div id="lanyard" aria-hidden="true"><Lanyard frontImage="https://github.com/vinn-devv.png" size={0.62} anchor="center" interactive={false} /></div>
+    <div id="lanyard" aria-hidden="true"><Lanyard frontImage="https://github.com/vinn-devv.png" backImage="https://github.com/vinn-devv.png" strapImage={undefined} size={0.62} anchor="center" interactive={false} style={{ width: "100%", height: "100%" }} /></div>
     <nav><div className="nav">
       <a href="#home" className="logo" onClick={closeMenu}>renzo<i>.dev</i></a>
       <div className="nav-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}><div className={`links ${menuOpen ? 'open' : ''}`} id="links">

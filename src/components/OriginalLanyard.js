@@ -176,7 +176,32 @@ export function initOriginalLanyard(host, root) {
     LG.position.set(0, 0.125, -0.02);
     LG.rotation.y = Math.PI;
     G.add(LG);
-    const ph = new Image();
+    const portrait = document.createElement("canvas");
+    portrait.width = portrait.height = 720;
+    function preparePortrait() {
+      const c = portrait.getContext("2d", { willReadFrequently: true });
+      c.drawImage(ph, 0, 0, 720, 720);
+      const frame = c.getImageData(0, 0, 720, 720);
+      const px = frame.data, seen = new Uint8Array(720 * 720), queue = new Int32Array(720 * 720);
+      let head = 0, tail = 0;
+      const add = (i) => {
+        if (i < 0 || i >= seen.length || seen[i]) return;
+        seen[i] = 1;
+        const k = i * 4;
+        if (px[k] > 216 && px[k + 1] > 216 && px[k + 2] > 216 && Math.max(px[k], px[k + 1], px[k + 2]) - Math.min(px[k], px[k + 1], px[k + 2]) < 34) queue[tail++] = i;
+      };
+      for (let x = 0; x < 720; x++) { add(x); add(719 * 720 + x); }
+      for (let y = 0; y < 720; y++) { add(y * 720); add(y * 720 + 719); }
+      while (head < tail) {
+        const i = queue[head++], x = i % 720;
+        px[i * 4 + 3] = 0;
+        if (x) add(i - 1);
+        if (x < 719) add(i + 1);
+        if (i >= 720) add(i - 720);
+        if (i < 720 * 719) add(i + 720);
+      }
+      c.putImageData(frame, 0, 0);
+    }    const ph = new Image();
     ph.src = IMG;
     let cur,
       time = 0,
@@ -236,38 +261,34 @@ export function initOriginalLanyard(host, root) {
         d = cur.d,
         card = d ? "#080808" : "#f5f5f5",
         ink = d ? "#f5f5f5" : "#080808",
-        mut = d ? "#aaa" : "#555";
+        muted = d ? "#777" : "#d6d6d6";
       g.fillStyle = card;
       g.fillRect(0, 0, CW, CH);
       g.save();
-      g.translate(92, 0);
+      g.translate(78, 0);
       g.rotate(-Math.PI / 2);
       g.textAlign = "left";
-      g.fillStyle = d ? "#777" : "#dedede";
-      g.font = '700 190px "Space Grotesk",sans-serif';
-      g.fillText("vinn", -665, 75);
+      g.fillStyle = muted;
+      g.font = '900 220px Impact, "Arial Narrow", sans-serif';
+      g.letterSpacing = "-8px";
+      g.fillText("vinn", -660, 70);
       g.restore();
-      g.fillStyle = d ? "#111" : "#e8e8e8";
-      g.fillRect(110, 110, 462, 550);
-      g.save();
-      rp(g, 110, 110, 462, 550, 24);
-      g.clip();
-      g.fillStyle = card;
-      g.fillRect(110, 110, 462, 550);
       if (ph.naturalWidth) {
-        g.filter = "grayscale(1) contrast(1.14)";
+        g.save();
+        g.filter = "grayscale(1) contrast(1.18)";
         g.imageSmoothingEnabled = true;
         g.imageSmoothingQuality = "high";
-        g.drawImage(ph, 0, 0, ph.width, ph.height, 110, 110, 462, 550);
-        g.filter = "none";
+        g.drawImage(portrait, 0, 0, 720, 720, 28, 130, 560, 600);
+        g.restore();
       }
-      g.restore();
-      g.textAlign = "left";
+      g.textAlign = "right";
       g.fillStyle = ink;
-      g.font = '700 68px "Space Grotesk",sans-serif';
-      g.fillText("Renzo Cabaya", 110, 738);
-      g.fillStyle = mut;
-      g.fillRect(110, 770, 462, 3);
+      g.font = '700 54px "Space Grotesk",sans-serif';
+      g.fillText("Renzo Cabaya", 572, 756, 440);
+      g.fillStyle = d ? "#aaa" : "#555";
+      g.font = '500 25px "JetBrains Mono",monospace';
+      g.letterSpacing = "3px";
+      g.fillText("WEB DEVELOPER", 572, 800);
       fr.t.needsUpdate = true;
     }
     function paintBack(t) {
@@ -603,7 +624,7 @@ export function initOriginalLanyard(host, root) {
       }
     };
     document.addEventListener("visibilitychange", wake);
-    ph.onload = theme;
+    ph.onload = () => { preparePortrait(); theme(); };
     theme();
     if (document.fonts) document.fonts.ready.then(theme);
     wake();

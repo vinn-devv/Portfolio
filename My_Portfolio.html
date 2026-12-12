@@ -528,7 +528,7 @@
         inset: 0;
         z-index: 45;
         pointer-events: none;
-        will-change: opacity;
+
       }
       #lanyard canvas {
         touch-action: pan-y;
@@ -1362,8 +1362,7 @@
           flip = 0,
           fv = 0,
           target = 0,
-          grab = null,
-          fade = 1;
+          grab = null;
         const breeze = reduce ? 0 : 0.5;
         function reset(intro) {
           P = [];
@@ -1543,7 +1542,7 @@
           acc = 0;
         function tick(n) {
           raf = 0;
-          if (fade < 0.01 || document.hidden) return;
+          if (document.hidden) return;
           const dt = Math.min(0.033, (n - (last || n)) / 1000);
           last = n;
           time += dt;
@@ -1560,21 +1559,11 @@
           raf = requestAnimationFrame(tick);
         }
         const wake = () => {
-          if (!raf && fade >= 0.01 && !document.hidden) {
+          if (!raf && !document.hidden) {
             last = 0;
             raf = requestAnimationFrame(tick);
           }
         };
-        addEventListener(
-          "scroll",
-          () => {
-            fade = Math.max(0, 1 - scrollY / (innerHeight * 0.7));
-            host.style.opacity = fade;
-            if (fade < 0.02) grab = null;
-            wake();
-          },
-          { passive: true },
-        );
         document.addEventListener("visibilitychange", wake);
         ph.onload = theme;
         theme();

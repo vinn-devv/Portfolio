@@ -393,6 +393,17 @@ export function initOriginalLanyard(host, root) {
       target = 0,
       grab = null;
     const breeze = reduce ? 0 : 0.5;
+    let previousScrollY = window.scrollY;
+    const scrollSwing = () => {
+      const nextY = window.scrollY;
+      const delta = nextY - previousScrollY;
+      previousScrollY = nextY;
+      if (reduce || Math.abs(delta) < 0.5 || host.dataset.visible !== "true") return;
+      const impulse = Math.max(-0.22, Math.min(0.22, delta * vh / Math.max(1, host.clientHeight) * 0.48));
+      // Add page movement to the badge's Verlet velocity so it trails the scroll.
+      q.y -= impulse;
+    };
+    window.addEventListener("scroll", scrollSwing, { passive: true });
     function reset(intro) {
       P = [];
       O = [];

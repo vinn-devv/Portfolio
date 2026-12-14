@@ -136,7 +136,7 @@ export default function App() {
 
     if (!isAnimating) {
       circleOrigin.current = { x, y, radius: maxRadius };
-      circleTheme.current = target;
+      circleTheme.current = themeRef.current;
       circle.style.background = target === "light" ? "#fff" : "#000";
       circle.style.display = "block";
     } else if (target !== circleTheme.current) {

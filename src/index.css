@@ -2447,3 +2447,28 @@ nav {
     height: 44px;
   }
 }
+
+.feat {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+.feat .txt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.feat .txt > p:not(.mono) {
+  margin-left: auto;
+  margin-right: auto;
+}
+.feat .chips,
+.feat .row {
+  justify-content: center;
+}
+.feat .vis {
+  min-height: 140px;
+  width: 100%;
+}

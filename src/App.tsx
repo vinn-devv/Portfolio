@@ -283,6 +283,7 @@ export default function App() {
       </nav>
       <main>
         <section id="home" className="hero">
+          <h1 className="hero-title rv">Hi, I’m Renzo Cabaya</h1>
           <div className="hero-photo rv">
             <div className="portrait-glow" />
             <img
@@ -295,7 +296,6 @@ export default function App() {
             />
           </div>
           <div className="hero-copy rv">
-            <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
             <div className="specialties">
               <div>Full Stack Developer</div>
               <div>Mobile App Developer</div>

@@ -2058,3 +2058,121 @@ footer {
     font-size: 14px;
   }
 }
+
+
+/* Portrait-led hero: name first, complete color portrait second, details last. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 30px);
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: clamp(76px, 8vw, 112px) clamp(24px, 4vw, 60px) clamp(56px, 6vw, 84px);
+}
+.hero-title {
+  order: 0;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+.hero-photo {
+  order: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0 auto;
+  overflow: visible;
+  background: transparent;
+}
+.hero-photo .portrait {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.hero-photo .portrait-glow {
+  pointer-events: none;
+}
+.hero-copy {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+  gap: clamp(18px, 2vw, 26px);
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-copy .specialties {
+  width: min(100%, 760px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+  border: 0;
+}
+.hero-copy .specialties div {
+  padding: 0;
+  text-align: center;
+  font-size: clamp(12px, 1.25vw, 16px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.hero-copy .hero-bio {
+  width: min(100%, 620px);
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.7;
+}
+@media (max-width: 860px) {
+  .hero {
+    gap: 22px;
+    padding: 44px 24px 56px;
+  }
+  .hero-photo {
+    width: 100%;
+    max-width: 620px;
+  }
+}
+@media (max-width: 560px) {
+  .hero {
+    gap: 18px;
+    padding: 32px 16px 44px;
+  }
+  .hero-title {
+    font-size: clamp(36px, 9vw, 50px);
+  }
+  .hero-copy .specialties {
+    gap: 7px;
+  }
+  .hero-copy .specialties div {
+    font-size: 10px;
+  }
+  .hero-copy .hero-bio {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+}

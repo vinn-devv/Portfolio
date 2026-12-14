@@ -2700,3 +2700,21 @@ body {
     font-weight: 600;
   }
 }
+
+
+/* Single centered circular halo behind the portrait. */
+.hero-photo .portrait-glow::before {
+  top: 4%;
+  left: 50%;
+  right: auto;
+  width: 82%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: var(--glow-o);
+  background: radial-gradient(circle, var(--glow-a) 0%, color-mix(in srgb, var(--glow-a) 42%, transparent) 42%, transparent 70%);
+}
+.hero-photo .portrait-glow::after {
+  display: none;
+}

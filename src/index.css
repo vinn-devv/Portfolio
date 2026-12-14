@@ -2953,3 +2953,51 @@ a.lnk:focus-visible,
     font-size: 15px;
   }
 }
+
+
+/* Widescreen 16:9 hero canvas with a compact, balanced split composition. */
+.hero {
+  width: min(100%, calc((100svh - 88px) * 16 / 9), 1760px);
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  padding: clamp(84px, 8vh, 112px) clamp(32px, 5vw, 84px) clamp(32px, 4vh, 52px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 3vw, 52px);
+}
+.hero-photo {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  align-self: stretch;
+}
+.hero-photo .portrait {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+@media (max-width: 860px) {
+  .hero {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 104px 28px 52px;
+  }
+  .hero-photo {
+    height: auto;
+    max-height: none;
+  }
+  .hero-photo .portrait {
+    height: auto;
+    max-height: none;
+  }
+}
+@media (max-width: 560px) {
+  .hero {
+    padding: 92px 16px 44px;
+  }
+}

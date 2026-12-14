@@ -2319,3 +2319,91 @@ footer {
     font-size: 14px;
   }
 }
+
+:root {
+  --glow-a: #ff9fe5;
+  --glow-b: #d7ff6a;
+  --glow-o: 0.32;
+}
+:root[data-theme="light"] {
+  --glow-o: 0.65;
+}
+.hero-photo {
+  width: min(100%, 560px);
+  overflow: visible;
+}
+.hero-photo .portrait-glow {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  background: none;
+  filter: none;
+}
+.hero-photo .portrait-glow::before,
+.hero-photo .portrait-glow::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: var(--glow-o);
+}
+.hero-photo .portrait-glow::before {
+  left: -6%;
+  background: radial-gradient(circle, var(--glow-a) 0%, transparent 68%);
+}
+.hero-photo .portrait-glow::after {
+  right: -6%;
+  background: radial-gradient(circle, var(--glow-b) 0%, transparent 68%);
+}
+.hero-photo .portrait {
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%) !important;
+}
+.hero-photo .hero-title {
+  top: auto;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%, 22%);
+  padding: 0;
+  white-space: nowrap;
+  font-size: clamp(34px, 6vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-shadow: 0 0 28px var(--bg), 0 0 10px var(--bg);
+}
+.hero-copy {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.hero-copy .specialties {
+  width: min(100%, 900px);
+  gap: 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+}
+.hero-copy .specialties div {
+  padding: 20px 8px;
+  font-weight: 500;
+}
+.hero-copy .specialties div + div {
+  border-left: 1px dashed var(--line);
+}
+@media (max-width: 560px) {
+  .hero-photo {
+    width: min(100%, 420px);
+  }
+  .hero-photo .hero-title {
+    white-space: normal;
+    font-size: clamp(30px, 9vw, 40px);
+    transform: translate(-50%, 26%);
+  }
+}

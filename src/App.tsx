@@ -288,9 +288,9 @@ export default function App() {
             <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
             <img
               className="portrait"
-              src="/renzo-portrait.webp"
-              width={1590}
-              height={1464}
+              src="/renzo-portrait.png"
+              width={1224}
+              height={1224}
               alt="Portrait of Renzo Cabaya"
               decoding="async"
             />

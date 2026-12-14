@@ -668,3 +668,86 @@
 #loops .ll:hover .tr { animation-play-state: paused; }
 @keyframes skill-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { #loops .tr { animation: none; } }
+
+/* Portfolio refresh: restrained monochrome, editorial spacing, and a quiet glass nav. */
+nav { top: 16px; left: 50%; right: auto; width: min(1120px, calc(100% - 40px)); transform: translateX(-50%); background: transparent; border: 0; }
+.nav { height: 64px; padding: 0 22px; border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--bg) 76%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 12px 40px #00000010; }
+.logo { font-size: 15px; letter-spacing: .04em; }
+.logo span { color: var(--mut); font: 400 10px "JetBrains Mono", monospace; margin-left: 10px; letter-spacing: .12em; }
+.links { gap: clamp(16px, 2.6vw, 34px); }
+.links a { font-size: 12px; letter-spacing: .04em; }
+.btn-i { width: 36px; height: 36px; border-color: color-mix(in srgb, var(--fg) 20%, transparent); }
+#bar { height: 2px; }
+section { max-width: 1200px; padding: 116px 6vw 64px; }
+.hero { min-height: 100svh; position: relative; grid-template-columns: 1.1fr .9fr; gap: 7vw; padding-top: 145px; padding-bottom: 100px; }
+.hero-copy { align-self: center; position: relative; z-index: 1; }
+.eyebrow { font: 500 10px "JetBrains Mono", monospace; letter-spacing: .16em; color: var(--mut); }
+.eyebrow span { padding: 0 7px; }
+h1 { font-size: clamp(64px, 9vw, 132px); line-height: .88; letter-spacing: -.075em; margin: 26px 0 30px; }
+h1 span { color: var(--mut); }
+.lead { max-width: 28em; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.7; }
+.cta { align-items: center; margin-top: 34px; }
+.b { padding: 13px 21px; font-size: 13px; }
+.b.p { border-radius: 999px; }
+.b.p span { margin-left: 6px; }
+.text-link { padding: 10px 6px; color: var(--mut); font-size: 13px; transition: color .2s; }
+.text-link:hover { color: var(--fg); }
+.text-link span { margin-left: 6px; }
+.hero-art { aspect-ratio: .88; min-height: 420px; max-height: 620px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--card); display: grid; place-items: center; }
+.art-grid { position: absolute; inset: 0; opacity: .27; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 34px 34px; mask-image: linear-gradient(145deg, transparent 8%, #000 70%); }
+.art-index { position: absolute; top: 22px; left: 22px; color: var(--mut); font: 10px "JetBrains Mono", monospace; letter-spacing: .15em; }
+.art-monogram { font-size: clamp(180px, 30vw, 390px); font-weight: 700; letter-spacing: -.12em; line-height: .8; transform: translate(-.08em, -.03em); }
+.art-monogram span { color: var(--mut); }
+.art-caption { position: absolute; right: 22px; bottom: 22px; display: grid; gap: 5px; text-align: right; font: 9px "JetBrains Mono", monospace; letter-spacing: .12em; }
+.art-caption span + span { color: var(--mut); }
+.hero-foot { position: absolute; bottom: 34px; left: 6vw; right: 6vw; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .14em; }
+.sh { margin-bottom: 30px; }
+.sh h2, .cg h2 { font-size: clamp(42px, 6vw, 76px); letter-spacing: -.065em; }
+.sh > .mono { padding-bottom: 9px; font-size: 10px; letter-spacing: .12em; }
+#loops { margin: 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ll { margin: 0; padding: 9px 0; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.tr ul { gap: 10px; }
+.lg { border-radius: 3px; padding: 10px 14px 10px 10px; background: transparent; }
+.lg b { width: 34px; height: 34px; border-radius: 2px; font-size: 11px; }
+.lg span { font-size: 13px; }
+.lg small { font-size: 9px; }
+.feat { border-radius: 4px; border-color: var(--line); }
+.feat .txt { padding: clamp(26px, 4vw, 58px); }
+.feat h3 { letter-spacing: -.06em; }
+.vis { min-height: 320px; background-size: 18px 18px; }
+.pj { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pj .card { min-height: 250px; border-radius: 4px; padding: 24px; background: transparent; }
+.pj h3 { font-size: 25px; letter-spacing: -.05em; }
+.pj .card::before { content: "↗"; align-self: flex-end; color: var(--mut); font-size: 14px; }
+.chips span { border-radius: 2px; font-size: 10px; padding: 4px 8px; }
+.contact { padding-top: 140px; padding-bottom: 100px; }
+.contact a.c { padding: 20px 4px; font-size: clamp(18px, 2.5vw, 27px); }
+footer { max-width: 1200px; border-top: 1px solid var(--line); margin-top: 0; padding: 24px 6vw 38px; font-size: 10px; letter-spacing: .08em; }
+.theme-wipe { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.theme-wipe.light { background: #fff; }
+.theme-wipe.dark { background: #fff; }
+@media (max-width: 860px) {
+  nav { top: 10px; width: calc(100% - 24px); }
+  .nav { height: 58px; padding: 0 16px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 132px; padding-bottom: 90px; }
+  .hero-art { width: 100%; min-height: 340px; max-height: 480px; aspect-ratio: 1.2; }
+  .art-monogram { font-size: min(58vw, 300px); }
+  .hero-foot { bottom: 24px; }
+  .pj { grid-template-columns: 1fr; }
+  .pj .card { min-height: 210px; }
+  #menu { display: grid; }
+  .links { position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; max-height: 0; overflow: hidden; border: 1px solid transparent; border-radius: 18px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(18px); transition: max-height .35s, border-color .25s; }
+  .links.open { max-height: 320px; border-color: var(--line); }
+  .links a { padding: 14px 20px; width: 100%; }
+  .links .btn-i { margin: 8px 16px 16px; }
+}
+@media (max-width: 520px) {
+  section { padding-left: 22px; padding-right: 22px; }
+  h1 { font-size: clamp(60px, 17vw, 88px); }
+  .hero-art { min-height: 300px; }
+  .hero-foot { left: 22px; right: 22px; }
+  .hero-foot span:first-child { display: none; }
+  .feat { grid-template-columns: 1fr; }
+  .vis { min-height: 170px; }
+  .logo span { font-size: 8px; }
+}

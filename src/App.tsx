@@ -1,4 +1,6 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 type Skill = [string, string, string];
 type Theme = "light" | "dark";
@@ -100,8 +102,73 @@ export default function App() {
     }
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  const switching = useRef(false);
+
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    if (switching.current) return;
+
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    const applyTheme = () => flushSync(() => setTheme(next));
+    const root = document.documentElement;
+
+    if (
+      typeof document.startViewTransition !== "function" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      applyTheme();
+      return;
+    }
+
+    const button = event.currentTarget.getBoundingClientRect();
+    const x = button.left + button.width / 2;
+    const y = button.top + button.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+    const toLight = next === "light";
+
+    switching.current = true;
+    root.classList.toggle("vt-dark", !toLight);
+
+    const transition = document.startViewTransition(applyTheme);
+    let circleAnimation: Animation | undefined;
+
+    const cleanup = () => {
+      root.classList.remove("vt-dark");
+      switching.current = false;
+    };
+
+    transition.ready
+      .then(() => {
+        const circle = [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ];
+
+        circleAnimation = root.animate(
+          { clipPath: toLight ? circle : [...circle].reverse() },
+          {
+            duration: 780,
+            easing: "cubic-bezier(.65,0,.35,1)",
+            fill: "forwards",
+            pseudoElement: toLight
+              ? "::view-transition-new(root)"
+              : "::view-transition-old(root)",
+          },
+        );
+
+        return circleAnimation.finished;
+      })
+      .then(() => transition.finished)
+      .then(cleanup)
+      .catch(() => {
+        // Keep the newly selected theme if the browser cancels a transition.
+        if (circleAnimation && circleAnimation.playState !== "finished") {
+          circleAnimation.cancel();
+        }
+        cleanup();
+      });
   };
 
   useEffect(() => {

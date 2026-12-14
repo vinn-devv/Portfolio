@@ -102,41 +102,59 @@ export default function App() {
     }
   }, [theme]);
 
-  const switching = useRef(false);
+  const themeRef = useRef<Theme>(theme);
+  const transitionQueue = useRef<
+    { target: Theme; x: number; y: number }[]
+  >([]);
+  const transitionRunning = useRef(false);
 
-  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
-    if (switching.current) return;
+  const runNextThemeTransition = () => {
+    if (transitionRunning.current) return;
 
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    const applyTheme = () => flushSync(() => setTheme(next));
+    const request = transitionQueue.current.shift();
+    if (!request) return;
+
+    const { target, x, y } = request;
     const root = document.documentElement;
+    const applyTheme = () => {
+      themeRef.current = target;
+      flushSync(() => setTheme(target));
+    };
 
     if (
       typeof document.startViewTransition !== "function" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       applyTheme();
+      runNextThemeTransition();
       return;
     }
 
-    const button = event.currentTarget.getBoundingClientRect();
-    const x = button.left + button.width / 2;
-    const y = button.top + button.height / 2;
     const radius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y),
     );
-    const toLight = next === "light";
-
-    switching.current = true;
+    const toLight = target === "light";
+    transitionRunning.current = true;
+    themeRef.current = target;
     root.classList.toggle("vt-dark", !toLight);
 
-    const transition = document.startViewTransition(applyTheme);
-    let circleAnimation: Animation | undefined;
+    let transition: ViewTransition;
+    try {
+      transition = document.startViewTransition(applyTheme);
+    } catch {
+      applyTheme();
+      root.classList.remove("vt-dark");
+      transitionRunning.current = false;
+      runNextThemeTransition();
+      return;
+    }
 
+    let circleAnimation: Animation | undefined;
     const cleanup = () => {
       root.classList.remove("vt-dark");
-      switching.current = false;
+      transitionRunning.current = false;
+      runNextThemeTransition();
     };
 
     transition.ready
@@ -163,12 +181,25 @@ export default function App() {
       .then(() => transition.finished)
       .then(cleanup)
       .catch(() => {
-        // Keep the newly selected theme if the browser cancels a transition.
         if (circleAnimation && circleAnimation.playState !== "finished") {
           circleAnimation.cancel();
         }
         cleanup();
       });
+  };
+
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const button = event.currentTarget.getBoundingClientRect();
+    const lastQueuedTarget =
+      transitionQueue.current.at(-1)?.target ?? themeRef.current;
+    const target: Theme = lastQueuedTarget === "dark" ? "light" : "dark";
+
+    transitionQueue.current.push({
+      target,
+      x: button.left + button.width / 2,
+      y: button.top + button.height / 2,
+    });
+    runNextThemeTransition();
   };
 
   useEffect(() => {

@@ -2409,3 +2409,41 @@ footer {
     transform: translate(-50%, 26%);
   }
 }
+
+nav {
+  position: absolute;
+}
+.nav {
+  min-height: 72px;
+  padding: 0 28px;
+}
+.links {
+  gap: clamp(22px, 3vw, 40px);
+}
+.links a {
+  font-size: 14px;
+}
+.links .btn-i {
+  width: 44px;
+  height: 44px;
+}
+.links .btn-i svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 860px) {
+  .nav {
+    min-height: 64px;
+    padding: 0 18px;
+  }
+  .links {
+    gap: 0;
+  }
+  .links a {
+    font-size: 16px;
+  }
+  .links .btn-i {
+    width: 44px;
+    height: 44px;
+  }
+}

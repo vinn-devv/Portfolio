@@ -1614,3 +1614,38 @@ footer {
     padding-inline: 20px;
   }
 }
+
+
+/* Replace letter tiles with recognizable official technology marks. */
+#loops .lg {
+  gap: 13px;
+  padding: 10px 16px;
+  border: 0 !important;
+  background: transparent;
+}
+#loops .skill-icon {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+#loops .lg span {
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+#loops .lg small {
+  margin-top: 3px;
+  font-size: 9px;
+}
+#loops .lg b {
+  display: none;
+}
+@media (max-width: 560px) {
+  #loops .skill-icon {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}

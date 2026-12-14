@@ -6,54 +6,39 @@ type Skill = [string, string, string];
 type Theme = "light" | "dark";
 
 const skills: Skill[] = [
-  ["HT", "HTML5", "Frontend"],
-  ["CS", "CSS3", "Frontend"],
-  ["JS", "JavaScript", "Frontend"],
-  ["TS", "TypeScript", "Frontend"],
-  ["Re", "React", "Frontend"],
-  ["Tw", "Tailwind CSS", "Frontend"],
-  ["RN", "React Native", "Mobile"],
-  ["Ex", "Expo", "Mobile"],
-  ["PH", "PHP", "Backend"],
-  ["No", "Node.js", "Backend"],
-  ["My", "MySQL", "Database"],
-  ["Pg", "PostgreSQL", "Database"],
-  ["Sq", "SQLite", "Database"],
-  ["PS", "PowerShell", "Shell"],
-  ["Gi", "Git", "Tools"],
-  ["GH", "GitHub", "Tools"],
-  ["VS", "VS Code", "Tools"],
-  ["As", "Android Studio", "Tools"],
-];
-
-const projects = [
-  {
-    name: "Inventra",
-    description: "Inventory management system built with PHP and MySQL.",
-    tags: ["PHP", "MySQL"],
-    repo: "https://github.com/vinn-devv/inventra",
-  },
-  {
-    name: "Neo",
-    description: "Browser-based flashcard and quiz app with spaced repetition.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    repo: "https://github.com/vinn-devv/neo",
-    demo: "https://vinn-devv.github.io/neo/neo.html",
-  },
-  {
-    name: "Weather App",
-    description: "City search with current weather and forecast.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    repo: "https://github.com/vinn-devv/Weather-App",
-  },
+  ["HTML5", "Frontend", "html5"],
+  ["CSS3", "Frontend", "css"],
+  ["JavaScript", "Frontend", "javascript"],
+  ["TypeScript", "Frontend", "typescript"],
+  ["React", "Frontend", "react"],
+  ["Tailwind CSS", "Frontend", "tailwindcss"],
+  ["React Native", "Mobile", "react"],
+  ["Expo", "Mobile", "expo"],
+  ["PHP", "Backend", "php"],
+  ["Node.js", "Backend", "nodedotjs"],
+  ["MySQL", "Database", "mysql"],
+  ["PostgreSQL", "Database", "postgresql"],
+  ["SQLite", "Database", "sqlite"],
+  ["PowerShell", "Shell", "powershell"],
+  ["Git", "Tools", "git"],
+  ["GitHub", "Tools", "github"],
+  ["VS Code", "Tools", "visualstudiocode"],
+  ["Android Studio", "Tools", "androidstudio"],
 ];
 
 function SkillItems({ items }: { items: Skill[] }) {
   return (
     <ul>
-      {items.map(([short, name, group]) => (
+      {items.map(([name, group, icon]) => (
         <li className="lg" key={name}>
-          <b>{short}</b>
+          <img
+            className="skill-icon"
+            src={`https://cdn.simpleicons.org/${icon}`}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
           <span>
             {name}
             <small>{group}</small>

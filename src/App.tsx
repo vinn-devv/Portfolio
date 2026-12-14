@@ -68,6 +68,28 @@ function SkillTrack({
   );
 }
 
+const projects = [
+  {
+    name: "Inventra",
+    description: "Inventory management system built with PHP and MySQL.",
+    tags: ["PHP", "MySQL"],
+    repo: "https://github.com/vinn-devv/inventra",
+  },
+  {
+    name: "Neo",
+    description: "Browser-based flashcard and quiz app with spaced repetition.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    repo: "https://github.com/vinn-devv/neo",
+    demo: "https://vinn-devv.github.io/neo/neo.html",
+  },
+  {
+    name: "Weather App",
+    description: "City search with current weather and forecast.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    repo: "https://github.com/vinn-devv/Weather-App",
+  },
+];
+
 function readTheme(): Theme {
   try {
     return localStorage.getItem("theme") === "light" ? "light" : "dark";

@@ -1420,3 +1420,9 @@ footer {
   background: none;
   background-size: auto;
 }
+
+
+/* Keep the theme toggle's original circular shape; square all other UI corners. */
+.btn-i {
+  border-radius: 50% !important;
+}

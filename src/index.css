@@ -751,3 +751,62 @@ footer { max-width: 1200px; border-top: 1px solid var(--line); margin-top: 0; pa
   .vis { min-height: 170px; }
   .logo span { font-size: 8px; }
 }
+
+/* Centered portfolio frame and portrait-led home, following the supplied layout. */
+body { overflow-x: hidden; }
+nav { position: relative; top: 0; left: auto; right: auto; transform: none; width: min(800px, 100%); margin: 0 auto; padding-top: 28px; }
+.nav { height: 54px; padding: 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; backdrop-filter: none; box-shadow: none; justify-content: center; }
+.logo { display: none; }
+.nav-actions { width: 100%; justify-content: center; }
+.links { width: min(465px, 100%); justify-content: center; gap: 0; }
+.links a { flex: 1; text-align: center; padding: 13px 8px; border: 1px solid var(--line); border-bottom: 0; color: var(--fg); font: 400 12px "Space Grotesk", sans-serif; }
+.links a + a { border-left: 0; }
+.links .btn-i { position: fixed; top: 27px; right: max(calc((100vw - 760px) / 2), 20px); }
+#menu { display: none; }
+main { width: min(800px, 100%); margin: 0 auto; border-inline: 1px solid var(--line); }
+section { max-width: none; padding: 0 0 68px; }
+.hero { min-height: 0; display: block; padding: 22px 0 0; }
+.hero-photo { height: 430px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; background: var(--bg); }
+.portrait-glow { position: absolute; width: 70%; height: 82%; top: 5%; left: 15%; background: radial-gradient(ellipse at 30% 46%, color-mix(in srgb, var(--fg) 9%, var(--bg)) 0, transparent 58%), radial-gradient(ellipse at 72% 35%, color-mix(in srgb, var(--fg) 7%, var(--bg)) 0, transparent 58%); filter: blur(28px); }
+.portrait { position: relative; z-index: 1; width: min(100%, 500px); height: 100%; object-fit: contain; object-position: center bottom; filter: grayscale(1) contrast(1.04); mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%); }
+.hero-photo h1 { position: absolute; z-index: 2; bottom: 9px; left: 14px; right: 14px; margin: 0; text-align: center; font-size: clamp(31px, 6vw, 48px); line-height: 1.1; letter-spacing: -.045em; font-weight: 500; }
+.specialties { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
+.specialties div { text-align: center; padding: 14px 8px; font-size: 14px; font-weight: 500; }
+.specialties div + div { border-left: 1px solid var(--line); }
+.hero-bio { max-width: 540px; margin: 0 auto; padding: 17px 24px 22px; text-align: center; color: var(--mut); font-size: 14px; line-height: 1.55; }
+.sh { padding: 44px 28px 0; margin-bottom: 22px; align-items: end; }
+.sh h2 { font-size: clamp(32px, 5vw, 46px); margin: 5px 0 0; }
+#loops { margin: 0 28px; }
+.feat, .pj { margin-inline: 28px; }
+.pj { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact { padding: 44px 28px 64px; }
+.cg { grid-template-columns: 1fr 1.2fr; gap: 30px; }
+.cg h2 { font-size: clamp(32px, 5vw, 46px); }
+footer { width: min(800px, 100%); margin-inline: auto; }
+@media (max-width: 860px) {
+  nav { top: 0; width: min(800px, 100%); padding: 18px 18px 0; }
+  .nav { height: 50px; }
+  .links { position: relative; top: auto; left: auto; right: auto; display: flex; flex-direction: row; align-items: center; max-height: none; overflow: visible; border: 0; border-radius: 0; background: transparent; backdrop-filter: none; }
+  .links.open { border: 0; }
+  .links a { width: auto; padding: 12px 5px; font-size: 11px; }
+  .links .btn-i { position: fixed; top: 22px; right: 16px; margin: 0; }
+  main { width: min(800px, 100%); }
+  .hero { grid-template-columns: none; padding: 18px 0 0; }
+  .hero-photo { height: min(430px, 95vw); }
+  .sh { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .pj { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .links { width: calc(100% - 44px); margin-right: auto; }
+  .links a { font-size: 10px; }
+  .hero-photo { height: 350px; }
+  .hero-photo h1 { font-size: clamp(28px, 8vw, 38px); }
+  .specialties div { padding: 12px 3px; font-size: 11px; }
+  .hero-bio { font-size: 13px; }
+  .pj { grid-template-columns: 1fr; }
+  .sh { padding-inline: 20px; }
+  #loops { margin-inline: 20px; }
+  .feat, .pj { margin-inline: 20px; }
+  .contact { padding-inline: 20px; }
+  .cg { grid-template-columns: 1fr; }
+}

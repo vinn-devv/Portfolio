@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type Skill = [string, string, string]
 
@@ -21,6 +20,46 @@ const projects = [
 function SkillTrack({ items, reverse = false }: { items: Skill[]; reverse?: boolean }) {
   const doubled = [...items, ...items]
   return <div className={`ll ${reverse ? 'reverse' : ''}`}><div className="tr"><ul>{doubled.map(([short, name, group], index) => <li className="lg" key={name + index}><b>{short}</b><span>{name}<small>{group}</small></span></li>)}</ul></div></div>
+}
+
+function Portrait() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const image = new Image()
+    image.onload = () => {
+      const size = 1080
+      canvas.width = canvas.height = size
+      const context = canvas.getContext('2d', { willReadFrequently: true })
+      if (!context) return
+      context.drawImage(image, 0, 0, size, size)
+      const frame = context.getImageData(0, 0, size, size)
+      const pixels = frame.data
+      const visited = new Uint8Array(size * size)
+      const queue = new Int32Array(size * size)
+      let head = 0, tail = 0
+      const add = (index: number) => {
+        if (index < 0 || index >= visited.length || visited[index]) return
+        visited[index] = 1
+        const offset = index * 4
+        const red = pixels[offset], green = pixels[offset + 1], blue = pixels[offset + 2]
+        if (red > 224 && green > 224 && blue > 224 && Math.max(red, green, blue) - Math.min(red, green, blue) < 32) queue[tail++] = index
+      }
+      for (let n = 0; n < size; n++) { add(n); add((size - 1) * size + n); add(n * size); add(n * size + size - 1) }
+      while (head < tail) {
+        const index = queue[head++], x = index % size
+        pixels[index * 4 + 3] = 0
+        if (x) add(index - 1)
+        if (x < size - 1) add(index + 1)
+        if (index >= size) add(index - size)
+        if (index < size * (size - 1)) add(index + size)
+      }
+      context.putImageData(frame, 0, 0)
+    }
+    image.src = '/renzo-portrait.jpg'
+  }, [])
+  return <canvas ref={canvasRef} className="portrait" role="img" aria-label="Portrait of Renzo Cabaya" />
 }
 
 export default function App() {
@@ -84,7 +123,7 @@ export default function App() {
     <nav><div className="nav">
       <a href="#home" className="logo" onClick={closeMenu}>RC<span> / PORTFOLIO</span></a>
       <div className="nav-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}><div className={`links ${menuOpen ? 'open' : ''}`} id="links">
-        <a href="#home" onClick={closeMenu}>Home</a><a href="#skills" onClick={closeMenu}>Skills</a><a href="#projects" onClick={closeMenu}>Projects</a><a href="#contact" onClick={closeMenu}>Contact</a>
+        <a href="#home" onClick={closeMenu}>Home</a><a href="#skills" onClick={closeMenu}>Skills</a><a href="#projects" onClick={closeMenu}>Portfolio</a><a href="#contact" onClick={closeMenu}>Contact</a>
         <button className="btn-i" aria-label="Toggle light and dark mode" onClick={toggleTheme}>
           <svg className="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg className="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -92,13 +131,10 @@ export default function App() {
       </div><button className="btn-i" id="menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 8h16M4 16h16"/></svg></button></div>
     </div></nav>
     <main>
-      <section id="home" className="hero"><div className="hero-copy">
-        <p className="eyebrow rv">INDEPENDENT DEVELOPER <span>·</span> PHILIPPINES</p>
-        <h1 className="rv" style={{ '--d': '0.1s' } as CSSProperties}>Renzo<br/><span>Cabaya.</span></h1>
-        <p className="lead rv" style={{ '--d': '0.2s' } as CSSProperties}>I design and build thoughtful digital experiences, from useful mobile tools to the details that make the web feel alive.</p>
-        <div className="cta rv" style={{ '--d': '0.3s' } as CSSProperties}><a className="b p" href="#projects">Explore my work <span>↗</span></a><a className="text-link" href="mailto:rens.gitlab@gmail.com">Let’s talk <span>↗</span></a></div>
-      </div><div className="hero-art rv" aria-label="Renzo Cabaya, web developer"><div className="art-grid"/><span className="art-index">RC — 01</span><span className="art-monogram">R<span>.</span></span><div className="art-caption"><span>RENZO CABAYA</span><span>DESIGN · DEVELOPMENT</span></div></div>
-        <div className="hero-foot mono"><span>SCROLL TO EXPLORE</span><span>01 — 04</span></div></section>
+      <section id="home" className="hero"><div className="hero-photo rv"><div className="portrait-glow"/><Portrait/><h1>Hi, I’m Renzo Cabaya</h1></div>
+        <div className="specialties"><div>Web Developer</div><div>UI / UX Designer</div><div>Frontend Developer</div></div>
+        <p className="hero-bio">An IT student and developer passionate about crafting clean, useful digital experiences for web and mobile.</p>
+      </section>
       <section id="skills"><div className="sh rv"><div><p className="mono">01 / SKILLS</p><h2>Technical skills</h2></div><p className="mono">18 TECHNOLOGIES</p></div><div id="loops" className="rv"><SkillTrack items={skills.slice(0, 9)} /><SkillTrack items={skills.slice(9)} reverse /></div></section>
       <section id="projects"><div className="sh rv"><div><p className="mono">02 / PROJECTS</p><h2>Selected projects</h2></div><p className="mono">GITHUB / VINN-DEVV</p></div>
         <article className="card feat rv"><div className="txt"><p className="mono">FEATURED</p><h3>Gastador</h3><p>Android-first, local-first allowance and expense tracker for Filipino college students. Tracks available-to-spend balance, expenses, categories, history and insights, with on-device receipt scanning.</p><div className="chips" style={{ marginTop: 18 }}><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Expo Router</span><span>SQLite</span></div><div className="row"><a className="b p" href="https://github.com/vinn-devv/gastador" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></div><div className="vis" aria-hidden="true" /></article>

@@ -283,9 +283,9 @@ export default function App() {
       </nav>
       <main>
         <section id="home" className="hero">
-          <h1 className="hero-title rv">Hi, I’m Renzo Cabaya</h1>
           <div className="hero-photo rv">
             <div className="portrait-glow" />
+            <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
             <img
               className="portrait"
               src="/renzo-portrait.webp"

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { PointerEvent } from "react";
+import type { MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 type Skill = [string, string, string];
 type Theme = "light" | "dark";
@@ -102,132 +103,92 @@ export default function App() {
   }, [theme]);
 
   const themeRef = useRef<Theme>(theme);
-  const activeTransition = useRef<{
-    overlay: HTMLDivElement;
-    animation: Animation | null;
-    baseTheme: Theme;
-    overlayTheme: Theme;
-    x: number;
-    y: number;
-    radius: number;
-    generation: number;
-  } | null>(null);
-  const transitionGeneration = useRef(0);
+  const transitionQueue = useRef<
+    { target: Theme; x: number; y: number }[]
+  >([]);
+  const transitionRunning = useRef(false);
 
-  const animateThemeCircle = (destination: "open" | "closed") => {
-    const transition = activeTransition.current;
-    if (!transition) return;
+  const runNextThemeTransition = () => {
+    if (transitionRunning.current) return;
 
-    const computedClip = getComputedStyle(transition.overlay).clipPath;
-    const radiusMatch = computedClip.match(/circle\(([-\d.]+)px/);
-    const currentRadius = Math.max(
-      0,
-      Math.min(
-        transition.radius,
-        radiusMatch
-          ? Number(radiusMatch[1])
-          : destination === "open"
-            ? 0
-            : transition.radius,
-      ),
-    );
-    const endRadius = destination === "open" ? transition.radius : 0;
+    const request = transitionQueue.current.shift();
+    if (!request) return;
 
-    transition.animation?.cancel();
-    transition.overlay.style.clipPath =
-      `circle(${currentRadius}px at ${transition.x}px ${transition.y}px)`;
-    const generation = ++transitionGeneration.current;
-    transition.generation = generation;
-
-    const distance = Math.abs(endRadius - currentRadius);
-    const duration = Math.max(1, 780 * (distance / transition.radius));
-    const animation = transition.overlay.animate(
-      [
-        {
-          clipPath: `circle(${currentRadius}px at ${transition.x}px ${transition.y}px)`,
-        },
-        {
-          clipPath: `circle(${endRadius}px at ${transition.x}px ${transition.y}px)`,
-        },
-      ],
-      {
-        duration,
-        easing: "cubic-bezier(.65, 0, .35, 1)",
-        fill: "forwards",
-      },
-    );
-    transition.animation = animation;
-
-    animation.onfinish = () => {
-      if (
-        activeTransition.current !== transition ||
-        transition.generation !== generation
-      ) {
-        return;
-      }
-
-      if (destination === "open") {
-        document.documentElement.dataset.theme = transition.overlayTheme;
-        themeRef.current = transition.overlayTheme;
-        setTheme(transition.overlayTheme);
-      } else {
-        themeRef.current = transition.baseTheme;
-      }
-
-      transition.overlay.remove();
-      activeTransition.current = null;
+    const { target, x, y } = request;
+    const root = document.documentElement;
+    const applyTheme = () => {
+      themeRef.current = target;
+      flushSync(() => setTheme(target));
     };
+
+    if (
+      typeof document.startViewTransition !== "function" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      applyTheme();
+      runNextThemeTransition();
+      return;
+    }
+
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+    const toLight = target === "light";
+    transitionRunning.current = true;
+    themeRef.current = target;
+    root.classList.remove("vt-to-light", "vt-to-dark");
+    root.classList.add(toLight ? "vt-to-light" : "vt-to-dark");
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-radius", `${radius}px`);
+
+    let transition: ViewTransition;
+    try {
+      transition = document.startViewTransition(applyTheme);
+    } catch {
+      applyTheme();
+      root.classList.remove("vt-to-light", "vt-to-dark");
+      root.style.removeProperty("--vt-x");
+      root.style.removeProperty("--vt-y");
+      root.style.removeProperty("--vt-radius");
+      transitionRunning.current = false;
+      runNextThemeTransition();
+      return;
+    }
+
+    const cleanup = () => {
+      root.classList.remove("vt-to-light", "vt-to-dark");
+      root.style.removeProperty("--vt-x");
+      root.style.removeProperty("--vt-y");
+      root.style.removeProperty("--vt-radius");
+      transitionRunning.current = false;
+      runNextThemeTransition();
+    };
+
+    transition.ready
+      .then(() => transition.finished)
+      .then(cleanup)
+      .catch(cleanup);
   };
 
-  const toggleTheme = (event: PointerEvent<HTMLButtonElement>) => {
+  const toggleTheme = (event: React.PointerEvent<HTMLButtonElement>) => {
+    // Handle each physical press immediately, even while a view transition is active.
     event.preventDefault();
-    const target: Theme = themeRef.current === "dark" ? "light" : "dark";
-    themeRef.current = target;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.dataset.theme = target;
-      setTheme(target);
-      return;
-    }
-
-    const current = activeTransition.current;
-    if (current) {
-      animateThemeCircle(target === current.overlayTheme ? "open" : "closed");
-      return;
-    }
-
     const button = event.currentTarget.getBoundingClientRect();
-    const x = button.left + button.width / 2;
-    const y = button.top + button.height / 2;
-    const radius =
-      Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      ) + 2;
-    const overlay = document.createElement("div");
-    overlay.setAttribute("aria-hidden", "true");
-    Object.assign(overlay.style, {
-      position: "fixed",
-      inset: "0",
-      zIndex: "9999",
-      pointerEvents: "none",
-      background: target === "light" ? "#fff" : "#000",
-      clipPath: `circle(0px at ${x}px ${y}px)`,
-      willChange: "clip-path",
-    });
-    document.body.appendChild(overlay);
+    const lastQueuedTarget =
+      transitionQueue.current.at(-1)?.target ?? themeRef.current;
+    const target: Theme = lastQueuedTarget === "dark" ? "light" : "dark";
 
-    activeTransition.current = {
-      overlay,
-      animation: null,
-      baseTheme: theme,
-      overlayTheme: target,
-      x,
-      y,
-      radius,
-      generation: 0,
-    };
-    animateThemeCircle("open");
+    // Keep only the latest requested state. A burst of clicks should not create
+    // a long backlog of outdated theme animations.
+    transitionQueue.current.length = 0;
+    transitionQueue.current.push({
+      target,
+      x: button.left + button.width / 2,
+      y: button.top + button.height / 2,
+    });
+    runNextThemeTransition();
   };
 
   useEffect(() => {

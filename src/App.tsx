@@ -32,7 +32,13 @@ function SkillItems({ items }: { items: Skill[] }) {
         <li className="lg" key={name}>
           <img
             className="skill-icon"
-            src={`https://cdn.simpleicons.org/${icon}`}
+            src={
+              name === "PowerShell"
+                ? "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg"
+                : name === "VS Code"
+                  ? "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                  : `https://cdn.simpleicons.org/${icon}`
+            }
             alt=""
             aria-hidden="true"
             loading="lazy"

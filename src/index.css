@@ -1405,16 +1405,3 @@ footer {
 .portrait {
   image-rendering: auto;
 }
-
-
-/* A dedicated, non-interactive reveal layer keeps the toggle clickable
-   and lets an in-flight circle animation reverse on every press. */
-.theme-circle {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  clip-path: circle(0px at 50% 50%);
-  will-change: clip-path;
-}

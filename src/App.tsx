@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 type Skill = [string, string, string];
 type Theme = "light" | "dark";
@@ -101,79 +103,92 @@ export default function App() {
   }, [theme]);
 
   const themeRef = useRef<Theme>(theme);
-  const circleRef = useRef<HTMLDivElement>(null);
-  const circleAnimation = useRef<Animation | null>(null);
-  const circleTheme = useRef<Theme | null>(null);
-  const circleOrigin = useRef({ x: 0, y: 0, radius: 0 });
+  const transitionQueue = useRef<
+    { target: Theme; x: number; y: number }[]
+  >([]);
+  const transitionRunning = useRef(false);
 
-  const toggleTheme = (event: React.PointerEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    const button = event.currentTarget.getBoundingClientRect();
-    const x = button.left + button.width / 2;
-    const y = button.top + button.height / 2;
-    const target: Theme = themeRef.current === "dark" ? "light" : "dark";
-    const circle = circleRef.current;
+  const runNextThemeTransition = () => {
+    if (transitionRunning.current) return;
 
-    const maxRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
-    );
+    const request = transitionQueue.current.shift();
+    if (!request) return;
+
+    const { target, x, y } = request;
+    const root = document.documentElement;
+    const applyTheme = () => {
+      themeRef.current = target;
+      flushSync(() => setTheme(target));
+    };
 
     if (
-      !circle ||
+      typeof document.startViewTransition !== "function" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      themeRef.current = target;
-      setTheme(target);
+      applyTheme();
+      runNextThemeTransition();
       return;
     }
 
-    const active = circleAnimation.current;
-    const computedClip = getComputedStyle(circle).clipPath;
-    const match = computedClip.match(/circle\\(([\\d.]+)px/);
-    const currentRadius = active && match ? Number(match[1]) : 0;
-    const isAnimating = !!active && active.playState !== "finished";
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+    const toLight = target === "light";
+    transitionRunning.current = true;
+    themeRef.current = target;
+    root.classList.remove("vt-to-light", "vt-to-dark");
+    root.classList.add(toLight ? "vt-to-light" : "vt-to-dark");
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-radius", `${radius}px`);
 
-    if (!isAnimating) {
-      circleOrigin.current = { x, y, radius: maxRadius };
-      circleTheme.current = themeRef.current;
-      circle.style.background = target === "light" ? "#fff" : "#000";
-      circle.style.display = "block";
-    } else if (target !== circleTheme.current) {
-      circleTheme.current = themeRef.current;
-      circle.style.background =
-        themeRef.current === "light" ? "#fff" : "#000";
+    let transition: ViewTransition;
+    try {
+      transition = document.startViewTransition(applyTheme);
+    } catch {
+      applyTheme();
+      root.classList.remove("vt-to-light", "vt-to-dark");
+      root.style.removeProperty("--vt-x");
+      root.style.removeProperty("--vt-y");
+      root.style.removeProperty("--vt-radius");
+      transitionRunning.current = false;
+      runNextThemeTransition();
+      return;
     }
 
-    themeRef.current = target;
-    setTheme(target);
-
-    const expand = target !== circleTheme.current;
-    const from = isAnimating ? currentRadius : 0;
-    const to = expand ? maxRadius : 0;
-    const { x: originX, y: originY } = circleOrigin.current;
-    circle.style.clipPath = `circle(${from}px at ${originX}px ${originY}px)`;
-
-    active?.cancel();
-    const animation = circle.animate(
-      [
-        { clipPath: `circle(${from}px at ${originX}px ${originY}px)` },
-        { clipPath: `circle(${to}px at ${originX}px ${originY}px)` },
-      ],
-      {
-        duration: 780 * Math.max(0.18, Math.abs(to - from) / maxRadius),
-        easing: "cubic-bezier(.65, 0, .35, 1)",
-        fill: "forwards",
-      },
-    );
-    circleAnimation.current = animation;
-    animation.onfinish = () => {
-      if (circleAnimation.current !== animation) return;
-      circle.style.display = "none";
-      circle.style.clipPath = "";
-      circleAnimation.current = null;
-      circleTheme.current = null;
+    const cleanup = () => {
+      root.classList.remove("vt-to-light", "vt-to-dark");
+      root.style.removeProperty("--vt-x");
+      root.style.removeProperty("--vt-y");
+      root.style.removeProperty("--vt-radius");
+      transitionRunning.current = false;
+      runNextThemeTransition();
     };
+
+    transition.ready
+      .then(() => transition.finished)
+      .then(cleanup)
+      .catch(cleanup);
+  };
+
+  const toggleTheme = (event: React.PointerEvent<HTMLButtonElement>) => {
+    // Handle each physical press immediately, even while a view transition is active.
+    event.preventDefault();
+    const button = event.currentTarget.getBoundingClientRect();
+    const lastQueuedTarget =
+      transitionQueue.current.at(-1)?.target ?? themeRef.current;
+    const target: Theme = lastQueuedTarget === "dark" ? "light" : "dark";
+
+    // Keep only the latest requested state. A burst of clicks should not create
+    // a long backlog of outdated theme animations.
+    transitionQueue.current.length = 0;
+    transitionQueue.current.push({
+      target,
+      x: button.left + button.width / 2,
+      y: button.top + button.height / 2,
+    });
+    runNextThemeTransition();
   };
 
   useEffect(() => {
@@ -215,7 +230,6 @@ export default function App() {
 
   return (
     <>
-      <div ref={circleRef} className="theme-circle" aria-hidden="true" />
       <div id="bar" />
       <nav>
         <div className="nav">

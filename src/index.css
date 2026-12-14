@@ -1426,3 +1426,11 @@ footer {
 .btn-i {
   border-radius: 50% !important;
 }
+
+
+/* Hide interface borders while preserving the theme toggle exactly as styled. */
+*:not(.btn-i),
+*:not(.btn-i)::before,
+*:not(.btn-i)::after {
+  border-color: transparent !important;
+}

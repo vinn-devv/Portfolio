@@ -238,6 +238,7 @@ export default function App() {
               <a href="#projects">Portfolio</a>
               <a href="#contact">Contact</a>
               <button
+                type="button"
                 className="btn-i"
                 aria-label="Toggle light and dark mode"
                 onClick={toggleTheme}

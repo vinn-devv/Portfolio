@@ -55,6 +55,25 @@ function Portrait() {
         if (index >= size) add(index - size)
         if (index < size * (size - 1)) add(index + size)
       }
+      // Feather the first antialiased pixels against the removed white backdrop.
+      for (let index = 0; index < size * size; index++) {
+        const offset = index * 4
+        if (pixels[offset + 3] === 0) continue
+        const x = index % size
+        const edge = (x > 0 && pixels[offset - 4 + 3] === 0)
+          || (x < size - 1 && pixels[offset + 4 + 3] === 0)
+          || (index >= size && pixels[offset - size * 4 + 3] === 0)
+          || (index < size * (size - 1) && pixels[offset + size * 4 + 3] === 0)
+        if (!edge) continue
+        const red = pixels[offset], green = pixels[offset + 1], blue = pixels[offset + 2]
+        const darkest = Math.min(red, green, blue)
+        if (darkest < 155 || Math.max(red, green, blue) - darkest > 42) continue
+        const alpha = Math.max(0.12, Math.min(1, (255 - darkest) / 105))
+        pixels[offset] = Math.max(0, Math.min(255, (red - 255 * (1 - alpha)) / alpha))
+        pixels[offset + 1] = Math.max(0, Math.min(255, (green - 255 * (1 - alpha)) / alpha))
+        pixels[offset + 2] = Math.max(0, Math.min(255, (blue - 255 * (1 - alpha)) / alpha))
+        pixels[offset + 3] = Math.round(alpha * 255)
+      }
       context.putImageData(frame, 0, 0)
     }
     image.src = '/renzo-portrait.jpg'
@@ -80,6 +99,7 @@ export default function App() {
     const x = box.left + box.width / 2, y = box.top + box.height / 2
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
     setWipe(next)
+    document.documentElement.dataset.transition = 'true'
     if (next === 'dark') setTheme(next)
     requestAnimationFrame(() => {
       const layer = document.getElementById('theme-wipe')
@@ -88,7 +108,11 @@ export default function App() {
         { clipPath: `circle(${next === 'light' ? 0 : radius}px at ${x}px ${y}px)` },
         { clipPath: `circle(${next === 'light' ? radius : 0}px at ${x}px ${y}px)` },
       ], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 780, easing: 'cubic-bezier(.7,0,.2,1)' })
-      animation.onfinish = () => { if (next === 'light') setTheme(next); setWipe(null) }
+      animation.onfinish = () => {
+        if (next === 'light') setTheme(next)
+        delete document.documentElement.dataset.transition
+        setWipe(null)
+      }
     })
   }
 

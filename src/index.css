@@ -36,7 +36,7 @@
       .theme-wipe {
         position: fixed;
         inset: 0;
-        z-index: 80;
+        z-index: 0;
         pointer-events: none;
       }
       .theme-wipe.light { background: #fff; }
@@ -677,6 +677,7 @@ nav { top: 16px; left: 50%; right: auto; width: min(1120px, calc(100% - 40px)); 
 .links { gap: clamp(16px, 2.6vw, 34px); }
 .links a { font-size: 12px; letter-spacing: .04em; }
 .btn-i { width: 36px; height: 36px; border-color: color-mix(in srgb, var(--fg) 20%, transparent); }
+.btn-i { position: relative; z-index: 1; background: var(--bg); color: var(--fg); }
 #bar { height: 2px; }
 section { max-width: 1200px; padding: 116px 6vw 64px; }
 .hero { min-height: 100svh; position: relative; grid-template-columns: 1.1fr .9fr; gap: 7vw; padding-top: 145px; padding-bottom: 100px; }
@@ -726,6 +727,9 @@ footer { max-width: 1200px; border-top: 1px solid var(--line); margin-top: 0; pa
 .theme-wipe { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .theme-wipe.light { background: #fff; }
 .theme-wipe.dark { background: #fff; }
+html[data-transition="true"] :is(h1, h2, h3, p, a, button, li, small, strong, .mono, .specialties div) {
+  text-shadow: 0 0 2px var(--bg), 0 0 5px var(--bg);
+}
 @media (max-width: 860px) {
   nav { top: 10px; width: calc(100% - 24px); }
   .nav { height: 58px; padding: 0 16px; }
@@ -754,6 +758,8 @@ footer { max-width: 1200px; border-top: 1px solid var(--line); margin-top: 0; pa
 
 /* Centered portfolio frame and portrait-led home, following the supplied layout. */
 body { overflow-x: hidden; }
+#root { position: relative; isolation: isolate; }
+nav, main, footer { position: relative; z-index: 2; }
 nav { position: relative; top: 0; left: auto; right: auto; transform: none; width: min(800px, 100%); margin: 0 auto; padding-top: 28px; }
 .nav { height: 54px; padding: 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; backdrop-filter: none; box-shadow: none; justify-content: center; }
 .logo { display: none; }

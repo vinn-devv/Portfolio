@@ -172,12 +172,17 @@ export default function App() {
       .catch(cleanup);
   };
 
-  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+  const toggleTheme = (event: React.PointerEvent<HTMLButtonElement>) => {
+    // Handle each physical press immediately, even while a view transition is active.
+    event.preventDefault();
     const button = event.currentTarget.getBoundingClientRect();
     const lastQueuedTarget =
       transitionQueue.current.at(-1)?.target ?? themeRef.current;
     const target: Theme = lastQueuedTarget === "dark" ? "light" : "dark";
 
+    // Keep only the latest requested state. A burst of clicks should not create
+    // a long backlog of outdated theme animations.
+    transitionQueue.current.length = 0;
     transitionQueue.current.push({
       target,
       x: button.left + button.width / 2,
@@ -241,7 +246,7 @@ export default function App() {
                 type="button"
                 className="btn-i"
                 aria-label="Toggle light and dark mode"
-                onClick={toggleTheme}
+                onPointerDown={toggleTheme}
               >
                 <svg
                   className="sun"

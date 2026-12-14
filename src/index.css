@@ -1413,7 +1413,7 @@ footer {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 1;
   pointer-events: none;
   clip-path: circle(0px at 50% 50%);
   will-change: clip-path;

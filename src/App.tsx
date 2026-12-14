@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
 type Skill = [string, string, string];

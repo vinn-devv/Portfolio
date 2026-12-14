@@ -67,11 +67,24 @@ body::before {
   animation: none;
   mix-blend-mode: normal;
 }
-.vt-dark::view-transition-old(root) {
+:root.vt-to-light::view-transition-new(root) {
   z-index: 2;
+  animation: theme-circle-in 780ms cubic-bezier(.65, 0, .35, 1) both;
 }
-.vt-dark::view-transition-new(root) {
+:root.vt-to-dark::view-transition-old(root) {
+  z-index: 2;
+  animation: theme-circle-out 780ms cubic-bezier(.65, 0, .35, 1) both;
+}
+:root.vt-to-dark::view-transition-new(root) {
   z-index: 1;
+}
+@keyframes theme-circle-in {
+  from { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
+  to { clip-path: circle(var(--vt-radius) at var(--vt-x) var(--vt-y)); }
+}
+@keyframes theme-circle-out {
+  from { clip-path: circle(var(--vt-radius) at var(--vt-x) var(--vt-y)); }
+  to { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
 }
 main,
 header,

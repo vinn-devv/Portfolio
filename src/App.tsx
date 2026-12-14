@@ -137,55 +137,39 @@ export default function App() {
     const toLight = target === "light";
     transitionRunning.current = true;
     themeRef.current = target;
-    root.classList.toggle("vt-dark", !toLight);
+    root.classList.remove("vt-to-light", "vt-to-dark");
+    root.classList.add(toLight ? "vt-to-light" : "vt-to-dark");
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-radius", `${radius}px`);
 
     let transition: ViewTransition;
     try {
       transition = document.startViewTransition(applyTheme);
     } catch {
       applyTheme();
-      root.classList.remove("vt-dark");
+      root.classList.remove("vt-to-light", "vt-to-dark");
+      root.style.removeProperty("--vt-x");
+      root.style.removeProperty("--vt-y");
+      root.style.removeProperty("--vt-radius");
       transitionRunning.current = false;
       runNextThemeTransition();
       return;
     }
 
-    let circleAnimation: Animation | undefined;
     const cleanup = () => {
-      root.classList.remove("vt-dark");
+      root.classList.remove("vt-to-light", "vt-to-dark");
+      root.style.removeProperty("--vt-x");
+      root.style.removeProperty("--vt-y");
+      root.style.removeProperty("--vt-radius");
       transitionRunning.current = false;
       runNextThemeTransition();
     };
 
     transition.ready
-      .then(() => {
-        const circle = [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${radius}px at ${x}px ${y}px)`,
-        ];
-
-        circleAnimation = root.animate(
-          { clipPath: toLight ? circle : [...circle].reverse() },
-          {
-            duration: 780,
-            easing: "cubic-bezier(.65,0,.35,1)",
-            fill: "forwards",
-            pseudoElement: toLight
-              ? "::view-transition-new(root)"
-              : "::view-transition-old(root)",
-          },
-        );
-
-        return circleAnimation.finished;
-      })
       .then(() => transition.finished)
       .then(cleanup)
-      .catch(() => {
-        if (circleAnimation && circleAnimation.playState !== "finished") {
-          circleAnimation.cancel();
-        }
-        cleanup();
-      });
+      .catch(cleanup);
   };
 
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {

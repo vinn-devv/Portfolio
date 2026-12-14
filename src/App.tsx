@@ -295,12 +295,12 @@ export default function App() {
             />
           </div>
           <div className="hero-copy rv">
+            <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
             <div className="specialties">
               <div>Full Stack Developer</div>
               <div>Mobile App Developer</div>
               <div>Aspiring Software Engineer</div>
             </div>
-            <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
             <p className="hero-bio">
               An IT student and developer building clean, useful experiences
               across web and mobile, with a goal of becoming a software engineer.

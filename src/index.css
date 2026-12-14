@@ -1405,3 +1405,18 @@ footer {
 .portrait {
   image-rendering: auto;
 }
+
+
+/* Use sharp, square geometry throughout the interface. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Remove the dotted decorative pattern that reads as a broken line. */
+.vis,
+.feat:hover .vis {
+  background: none;
+  background-size: auto;
+}

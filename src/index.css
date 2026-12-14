@@ -1649,3 +1649,159 @@ footer {
     height: 28px;
   }
 }
+
+
+/* Centered content frame: retain the landscape hero while keeping generous side gutters. */
+#root {
+  width: 100%;
+}
+nav {
+  width: min(calc(100% - 64px), 1280px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 0 0;
+}
+.nav {
+  width: 100%;
+  max-width: 100%;
+}
+main {
+  width: min(calc(100% - 64px), 1280px);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+section {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: clamp(76px, 7vw, 112px) clamp(20px, 3.5vw, 52px);
+}
+.hero {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  padding: clamp(92px, 9vw, 136px) clamp(20px, 3.5vw, 52px) clamp(52px, 5vw, 76px);
+  gap: clamp(24px, 3vw, 44px);
+}
+.hero-photo {
+  min-width: 0;
+}
+.hero-bio {
+  text-align: center;
+  margin-inline: auto;
+}
+.specialties {
+  justify-self: stretch;
+}
+.sh {
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+}
+.sh > div {
+  text-align: center;
+}
+.sh h2 {
+  margin-inline: auto;
+}
+#loops {
+  width: 100%;
+  margin-inline: auto;
+}
+.feat,
+.pj {
+  width: 100%;
+  margin-inline: auto;
+}
+.feat .txt {
+  text-align: center;
+}
+.feat .chips,
+.feat .row {
+  justify-content: center;
+}
+.pj {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pj .card {
+  text-align: center;
+  align-items: center;
+}
+.pj .chips,
+.pj .row {
+  justify-content: center;
+}
+.cg {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  text-align: center;
+}
+.cg .lead {
+  margin-inline: auto;
+}
+.cg > div:last-child {
+  text-align: left;
+}
+footer {
+  width: min(calc(100% - 64px), 1280px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px clamp(20px, 3.5vw, 52px) 38px;
+}
+@media (max-width: 860px) {
+  nav {
+    width: calc(100% - 40px);
+    padding-top: 18px;
+  }
+  main {
+    width: calc(100% - 40px);
+  }
+  section {
+    padding: 72px 20px 56px;
+  }
+  .hero {
+    aspect-ratio: auto;
+    padding: 24px 20px 52px;
+  }
+  .hero-photo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hero-bio {
+    text-align: center;
+  }
+  .sh {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .feat .txt {
+    text-align: center;
+  }
+  .pj {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  footer {
+    width: calc(100% - 40px);
+    padding: 24px 20px 36px;
+  }
+}
+@media (max-width: 560px) {
+  nav,
+  main,
+  footer {
+    width: calc(100% - 32px);
+  }
+  section {
+    padding-inline: 16px;
+  }
+  .hero {
+    padding-inline: 16px;
+  }
+  .pj {
+    grid-template-columns: 1fr;
+  }
+}

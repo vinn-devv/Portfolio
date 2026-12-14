@@ -3093,3 +3093,134 @@ section:not(.hero) {
     margin-inline: -16px;
   }
 }
+
+
+/* Make the entire desktop hero a true viewport-aware 16:9 composition. */
+.hero {
+  width: min(100%, 1760px, calc((100svh - 32px) * 16 / 9));
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  padding: clamp(88px, 8.5vh, 124px) clamp(36px, 5vw, 88px) clamp(36px, 5vh, 64px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas: "copy photo";
+  align-items: center;
+  justify-content: stretch;
+  gap: clamp(28px, 3.5vw, 64px);
+  overflow: hidden;
+}
+.hero-copy {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(24px, 3.2vh, 42px);
+}
+.hero-copy .hero-title {
+  width: 100%;
+  max-width: 900px;
+  font-size: clamp(58px, 6.2vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+.hero-copy .specialties {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hero-copy .specialties div {
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.4;
+  padding-top: clamp(16px, 2.2vh, 26px);
+  padding-bottom: clamp(16px, 2.2vh, 26px);
+}
+.hero-copy .specialties div + div {
+  padding-left: clamp(12px, 1.4vw, 22px);
+}
+.hero-copy .hero-bio {
+  max-width: 760px;
+  font-size: clamp(18px, 1.55vw, 24px);
+  line-height: 1.65;
+}
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+.hero-photo .portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+@media (max-width: 860px) {
+  .hero {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: visible;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "photo";
+    gap: 30px;
+    padding: 104px 28px 52px;
+  }
+  .hero-copy {
+    height: auto;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+  .hero-copy .hero-title {
+    font-size: clamp(42px, 8vw, 64px);
+    text-align: center;
+  }
+  .hero-copy .specialties div,
+  .hero-copy .specialties div + div {
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .hero-copy .hero-bio {
+    text-align: center;
+    font-size: 17px;
+  }
+  .hero-photo {
+    height: auto;
+    max-height: none;
+    width: min(100%, 680px);
+    justify-self: center;
+  }
+  .hero-photo .portrait {
+    height: auto;
+    max-height: none;
+  }
+}
+@media (max-width: 560px) {
+  .hero {
+    padding: 92px 16px 44px;
+    gap: 22px;
+  }
+  .hero-copy .hero-title {
+    font-size: clamp(38px, 10vw, 48px);
+  }
+  .hero-copy .specialties {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy .specialties div,
+  .hero-copy .specialties div + div {
+    padding: 10px 4px;
+  }
+  .hero-copy .hero-bio {
+    font-size: 16px;
+  }
+}

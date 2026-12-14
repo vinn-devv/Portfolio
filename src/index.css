@@ -2718,3 +2718,68 @@ body {
 .hero-photo .portrait-glow::after {
   display: none;
 }
+
+
+/* Consistent hover and press feedback for interactive controls and links. */
+.links a,
+.links .btn-i,
+button,
+a.b,
+a.lnk,
+.contact a.c {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.links a:hover,
+a.b:hover,
+a.lnk:hover,
+.contact a.c:hover {
+  transform: translateY(-3px);
+}
+.links .btn-i:hover,
+button:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+.links a:active,
+.links .btn-i:active,
+button:active,
+a.b:active,
+a.lnk:active,
+.contact a.c:active {
+  transform: translateY(0) scale(0.97);
+}
+.links a:focus-visible,
+.links .btn-i:focus-visible,
+button:focus-visible,
+a.b:focus-visible,
+a.lnk:focus-visible,
+.contact a.c:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+@media (hover: none) {
+  .links a:hover,
+  .links .btn-i:hover,
+  button:hover,
+  a.b:hover,
+  a.lnk:hover,
+  .contact a.c:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .links a,
+  .links .btn-i,
+  button,
+  a.b,
+  a.lnk,
+  .contact a.c {
+    transition: none;
+  }
+}

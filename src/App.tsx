@@ -1,6 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
-import { flushSync } from "react-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 type Skill = [string, string, string];
 type Theme = "light" | "dark";
@@ -93,8 +91,6 @@ function readTheme(): Theme {
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(readTheme);
-  const switching = useRef(false);
-
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
@@ -104,51 +100,8 @@ export default function App() {
     }
   }, [theme]);
 
-  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
-    if (switching.current) return;
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    const apply = () => flushSync(() => setTheme(next));
-    const root = document.documentElement;
-    if (
-      typeof document.startViewTransition !== "function" ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      apply();
-      return;
-    }
-    const box = event.currentTarget.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    const radius = Math.hypot(
-      Math.max(x, innerWidth - x),
-      Math.max(y, innerHeight - y),
-    );
-    const toLight = next === "light";
-    switching.current = true;
-    root.classList.toggle("vt-dark", !toLight);
-    const transition = document.startViewTransition(apply);
-    transition.ready
-      .then(() => {
-        const circle = [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${radius}px at ${x}px ${y}px)`,
-        ];
-        root.animate(
-          { clipPath: toLight ? circle : [...circle].reverse() },
-          {
-            duration: 780,
-            easing: "cubic-bezier(.65,0,.35,1)",
-            pseudoElement: toLight
-              ? "::view-transition-new(root)"
-              : "::view-transition-old(root)",
-          },
-        );
-      })
-      .catch(() => undefined);
-    transition.finished.finally(() => {
-      root.classList.remove("vt-dark");
-      switching.current = false;
-    });
+  const toggleTheme = () => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
   };
 
   useEffect(() => {

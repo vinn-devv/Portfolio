@@ -2660,3 +2660,43 @@ footer {
     font-size: 12px;
   }
 }
+
+
+/* Refined navigation spacing and typography. */
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.005em;
+}
+.links {
+  gap: 150px;
+}
+.links a {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+}
+@media (max-width: 1200px) {
+  .links {
+    gap: clamp(32px, 7vw, 90px);
+  }
+}
+@media (max-width: 860px) {
+  .links {
+    gap: clamp(18px, 4vw, 32px);
+  }
+  .links a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .links {
+    gap: 6px 18px;
+  }
+  .links a {
+    font-size: 15px;
+    font-weight: 600;
+  }
+}

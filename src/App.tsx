@@ -293,17 +293,19 @@ export default function App() {
               alt="Portrait of Renzo Cabaya"
               decoding="async"
             />
-            <h1>Hi, I’m Renzo Cabaya</h1>
           </div>
-          <div className="specialties">
-            <div>Web Developer</div>
-            <div>UI / UX Designer</div>
-            <div>Frontend Developer</div>
+          <div className="hero-copy rv">
+            <div className="specialties">
+              <div>Full Stack Developer</div>
+              <div>Mobile App Developer</div>
+              <div>Aspiring Software Engineer</div>
+            </div>
+            <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
+            <p className="hero-bio">
+              An IT student and developer building clean, useful experiences
+              across web and mobile, with a goal of becoming a software engineer.
+            </p>
           </div>
-          <p className="hero-bio">
-            An IT student and developer passionate about crafting clean, useful
-            digital experiences for web and mobile.
-          </p>
         </section>
         <section id="skills">
           <div className="sh rv">

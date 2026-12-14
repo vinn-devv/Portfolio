@@ -2813,3 +2813,143 @@ a.lnk:focus-visible,
   gap: 14px;
   text-align: center;
 }
+
+
+/* Desktop hero: introduction on the left, larger portrait on the right. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-areas: "copy photo";
+  align-items: center;
+  justify-content: stretch;
+  gap: clamp(28px, 4vw, 64px);
+  width: min(100%, 1680px);
+  min-height: min(780px, calc(100svh - 88px));
+  margin-inline: auto;
+  padding: clamp(100px, 10vh, 136px) clamp(32px, 6vw, 96px) clamp(40px, 5vh, 64px);
+}
+.hero-copy {
+  grid-area: copy;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  gap: clamp(22px, 3vw, 36px);
+  text-align: left;
+}
+.hero-copy .hero-title {
+  position: static;
+  width: 100%;
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  color: var(--fg);
+  transform: none;
+  text-align: left;
+  white-space: normal;
+  font-size: clamp(48px, 5.5vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  text-wrap: balance;
+  text-shadow: none;
+}
+.hero-copy .specialties {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+}
+.hero-copy .specialties div {
+  padding: 18px 10px 18px 0;
+  text-align: left;
+  font-size: clamp(13px, 1.1vw, 16px);
+}
+.hero-copy .specialties div + div {
+  padding-left: 14px;
+  border-left: 1px dashed var(--line);
+}
+.hero-copy .hero-bio {
+  width: 100%;
+  max-width: 640px;
+  margin: 0;
+  text-align: left;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.7;
+}
+.hero-photo {
+  grid-area: photo;
+  justify-self: end;
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin: 0;
+}
+.hero-photo .portrait {
+  width: 100%;
+  max-width: 760px;
+}
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "photo";
+    min-height: 0;
+    gap: 30px;
+    padding: 104px 28px 52px;
+  }
+  .hero-copy {
+    align-items: center;
+    max-width: 760px;
+    gap: 22px;
+    text-align: center;
+  }
+  .hero-copy .hero-title {
+    text-align: center;
+    font-size: clamp(42px, 8vw, 64px);
+  }
+  .hero-copy .specialties div {
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .hero-copy .specialties div + div {
+    padding-left: 8px;
+  }
+  .hero-copy .hero-bio {
+    text-align: center;
+  }
+  .hero-photo {
+    justify-self: center;
+    width: min(100%, 680px);
+    max-width: 680px;
+  }
+}
+@media (max-width: 560px) {
+  .hero {
+    gap: 22px;
+    padding: 92px 16px 44px;
+  }
+  .hero-copy {
+    gap: 18px;
+  }
+  .hero-copy .hero-title {
+    font-size: clamp(38px, 10vw, 48px);
+  }
+  .hero-copy .specialties {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy .specialties div,
+  .hero-copy .specialties div + div {
+    padding: 10px 4px;
+    border-left: 0;
+    text-align: center;
+  }
+  .hero-copy .specialties div + div {
+    border-top: 1px dashed var(--line);
+  }
+  .hero-copy .hero-bio {
+    font-size: 15px;
+  }
+}

@@ -289,19 +289,8 @@ export default function App() {
       </nav>
       <main>
         <section id="home" className="hero">
-          <div className="hero-photo rv">
-            <div className="portrait-glow" />
-            <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
-            <img
-              className="portrait"
-              src="/renzo-portrait.webp"
-              width={1224}
-              height={1224}
-              alt="Portrait of Renzo Cabaya"
-              decoding="async"
-            />
-          </div>
           <div className="hero-copy rv">
+            <h1 className="hero-title">Hi, I’m Renzo Cabaya</h1>
             <div className="specialties">
               <div>Full Stack Developer</div>
               <div>Mobile App Developer</div>
@@ -311,6 +300,17 @@ export default function App() {
               An IT student and developer building clean, useful experiences
               across web and mobile, with a goal of becoming a software engineer.
             </p>
+          </div>
+          <div className="hero-photo rv">
+            <div className="portrait-glow" />
+            <img
+              className="portrait"
+              src="/renzo-portrait.webp"
+              width={1224}
+              height={1224}
+              alt="Portrait of Renzo Cabaya"
+              decoding="async"
+            />
           </div>
         </section>
         <section id="skills">

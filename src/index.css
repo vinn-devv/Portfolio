@@ -2321,11 +2321,13 @@ footer {
 }
 
 :root {
-  --glow-a: #ff9fe5;
-  --glow-b: #d7ff6a;
+  --glow-a: #fff;
+  --glow-b: #fff;
   --glow-o: 0.32;
 }
 :root[data-theme="light"] {
+  --glow-a: #000;
+  --glow-b: #000;
   --glow-o: 0.65;
 }
 .hero-photo {

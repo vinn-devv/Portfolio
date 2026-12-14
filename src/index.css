@@ -2472,3 +2472,191 @@ nav {
   min-height: 140px;
   width: 100%;
 }
+
+
+/* Final navigation interaction, spacing, and readable type scale. */
+nav {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  right: auto;
+  z-index: 50;
+  width: min(calc(100% - 48px), 1280px);
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.nav {
+  min-height: 76px;
+  height: auto;
+  width: 100%;
+  padding: 10px clamp(12px, 2.5vw, 32px);
+  justify-content: center;
+}
+.nav-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.links {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  gap: clamp(18px, 3vw, 42px);
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+.links a {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 12px 4px;
+  color: var(--fg);
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.links .btn-i {
+  position: relative;
+  inset: auto;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.links .btn-i svg {
+  width: 22px;
+  height: 22px;
+}
+body {
+  font-size: 17px;
+}
+.mono {
+  font-size: 14px;
+}
+#loops .lg span {
+  font-size: 15px;
+}
+#loops .lg small {
+  font-size: 12px;
+}
+.hero-copy .specialties div,
+.specialties div {
+  font-size: 16px;
+}
+.hero-copy .hero-bio,
+.hero-bio,
+.card p,
+.feat p {
+  font-size: clamp(16px, 1.25vw, 19px);
+}
+.chips span {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.pj h3,
+.card h3 {
+  font-size: 24px;
+}
+.lnk {
+  font-size: 16px;
+}
+.contact a.c {
+  font-size: clamp(20px, 2.5vw, 28px);
+}
+footer {
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  nav {
+    top: 12px;
+    width: calc(100% - 32px);
+    padding: 0;
+  }
+  .nav {
+    min-height: 68px;
+    padding: 8px 10px;
+  }
+  .links {
+    gap: clamp(12px, 3vw, 24px);
+  }
+  .links a {
+    padding: 10px 2px;
+    font-size: 16px;
+  }
+  .links .btn-i {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+  #loops .lg span {
+    font-size: 14px;
+  }
+  #loops .lg small {
+    font-size: 11px;
+  }
+  .hero-copy .specialties div,
+  .specialties div {
+    font-size: 15px;
+  }
+}
+@media (max-width: 560px) {
+  nav {
+    top: 8px;
+    width: calc(100% - 20px);
+  }
+  .nav {
+    min-height: 0;
+    padding: 8px 4px;
+  }
+  .links {
+    gap: 4px 12px;
+  }
+  .links a {
+    padding: 9px 2px;
+    font-size: 15px;
+  }
+  .links .btn-i {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .mono {
+    font-size: 13px;
+  }
+  .hero-copy .specialties div,
+  .specialties div {
+    font-size: 13px;
+  }
+  .hero-copy .hero-bio,
+  .hero-bio,
+  .card p,
+  .feat p {
+    font-size: 16px;
+  }
+  #loops .lg span {
+    font-size: 14px;
+  }
+  #loops .lg small {
+    font-size: 11px;
+  }
+  .chips span {
+    font-size: 12px;
+  }
+}

@@ -3314,3 +3314,11 @@ section:not(.hero) {
     transform-origin: center bottom;
   }
 }
+
+
+/* Slightly reduce the portrait scale while keeping it centered in its column. */
+@media (min-width: 861px) {
+  main > .hero > .hero-photo .portrait {
+    transform: scale(1.08);
+  }
+}

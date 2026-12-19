@@ -3276,3 +3276,41 @@ section:not(.hero) {
     transform-origin: center bottom;
   }
 }
+
+
+/* Let the hero use the full viewport instead of the old 1280px main wrapper. */
+@media (min-width: 861px) {
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  main > .hero {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: clamp(36px, 5vw, 88px);
+    padding-right: clamp(36px, 5vw, 88px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 3.5vw, 64px);
+  }
+  main > .hero > .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+  main > .hero > .hero-photo {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+  }
+  main > .hero > .hero-photo .portrait {
+    width: 100%;
+    max-width: none;
+    transform: scale(1.22);
+    transform-origin: center bottom;
+  }
+}

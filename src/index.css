@@ -3322,3 +3322,39 @@ section:not(.hero) {
     transform: scale(1.08);
   }
 }
+
+
+/* Extend the full-width layout across every portfolio section, not only the hero. */
+@media (min-width: 861px) {
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  main > section:not(.hero) {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-left: clamp(36px, 5vw, 88px);
+    padding-right: clamp(36px, 5vw, 88px);
+  }
+  main > section:not(.hero) > * {
+    min-width: 0;
+  }
+  #loops {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .feat {
+    width: 100%;
+    max-width: none;
+  }
+  .pj {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 2.5vw, 44px);
+  }
+}

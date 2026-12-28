@@ -535,7 +535,7 @@ export default function App() {
         <section id="contact" className="contact">
           <div className="cg">
             <div>
-              <p className="mono rv">03 / CONTACT</p>
+              <p className="mono rv">04 / CONTACT</p>
               <h2 className="rv">Let’s connect.</h2>
               <p className="lead rv">
                 Open to internships and conversations with other developers.

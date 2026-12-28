@@ -513,21 +513,75 @@ export default function App() {
             items={[
               {
                 image: "/certificates/html-essentials.webp",
-                alt: "Cisco Networking Academy HTML Essentials certificate awarded to Renzo Duard Cabaya on July 31, 2026",
+                alt: "Cisco Networking Academy HTML Essentials certificate awarded to Renzo Duard Cabaya",
                 title: "HTML Essentials",
-                date: "31 Jul 2026",
+                date: "Cisco Networking Academy",
               },
               {
                 image: "/certificates/javascript-essentials-1.webp",
-                alt: "Cisco Networking Academy JavaScript Essentials 1 certificate awarded to Renzo Duard Cabaya on July 29, 2026",
+                alt: "Cisco Networking Academy JavaScript Essentials 1 certificate awarded to Renzo Duard Cabaya",
                 title: "JavaScript Essentials 1",
-                date: "29 Jul 2026",
+                date: "Cisco Networking Academy",
               },
               {
                 image: "/certificates/operating-systems-basics.webp",
-                alt: "Cisco Networking Academy Operating Systems Basics certificate awarded to Renzo Duard Cabaya on July 30, 2026",
+                alt: "Cisco Networking Academy Operating Systems Basics certificate awarded to Renzo Duard Cabaya",
                 title: "Operating Systems Basics",
-                date: "30 Jul 2026",
+                date: "Cisco Networking Academy",
+              },
+              {
+                image: "/certificates/angular.webp",
+                alt: "SoloLearn Angular course certificate awarded to Renzo Cabaya",
+                title: "Angular",
+                date: "SoloLearn · Google",
+              },
+              {
+                image: "/certificates/front-end-for-beginners.webp",
+                alt: "SoloLearn Front-end for Beginners certificate awarded to Renzo Duard Paredes Cabaya",
+                title: "Front-end for Beginners",
+                date: "SoloLearn",
+              },
+              {
+                image: "/certificates/introduction-to-html.webp",
+                alt: "SoloLearn Introduction to HTML certificate awarded to Renzo Duard Paredes Cabaya",
+                title: "Introduction to HTML",
+                date: "SoloLearn",
+              },
+              {
+                image: "/certificates/introduction-to-css.webp",
+                alt: "SoloLearn Introduction to CSS certificate awarded to Renzo Duard Paredes Cabaya",
+                title: "Introduction to CSS",
+                date: "SoloLearn",
+              },
+              {
+                image: "/certificates/introduction-to-javascript.webp",
+                alt: "SoloLearn Introduction to JavaScript certificate awarded to Renzo Duard Paredes Cabaya",
+                title: "Introduction to JavaScript",
+                date: "SoloLearn",
+              },
+              {
+                image: "/certificates/javascript-intermediate.webp",
+                alt: "SoloLearn JavaScript Intermediate certificate awarded to Renzo Duard Paredes Cabaya",
+                title: "JavaScript Intermediate",
+                date: "SoloLearn",
+              },
+              {
+                image: "/certificates/introduction-to-sql.webp",
+                alt: "SoloLearn Introduction to SQL certificate awarded to Renzo Duard Paredes Cabaya",
+                title: "Introduction to SQL",
+                date: "SoloLearn",
+              },
+              {
+                image: "/certificates/web-development.webp",
+                alt: "SoloLearn Web Development certificate awarded to Renzo Duard Paredes Cabaya",
+                title: "Web Development",
+                date: "SoloLearn",
+              },
+              {
+                image: "/certificates/web-development-webinar.webp",
+                alt: "Certificate of participation awarded to Renzo Duard P Cabaya for a web development webinar",
+                title: "Web Development Webinar",
+                date: "Certificate of Participation",
               },
             ]}
           />

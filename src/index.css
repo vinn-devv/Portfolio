@@ -3393,7 +3393,7 @@ section:not(.hero) {
   color: var(--fg);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 20px;
   box-shadow: 0 24px 70px rgb(0 0 0 / 24%);
   cursor: pointer;
   transition: transform 700ms cubic-bezier(.2,.75,.2,1), opacity 500ms ease, filter 500ms ease, box-shadow 500ms ease;
@@ -3460,6 +3460,7 @@ section:not(.hero) {
 .certificate-arrow {
   width: 44px;
   height: 44px;
+  border-radius: 50%;
   font-size: 22px;
 }
 .certificate-arrow:hover,
@@ -3480,8 +3481,9 @@ section:not(.hero) {
   background: var(--mut);
 }
 .certificate-dots button.selected {
-  width: 26px;
-  border-radius: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
   background: var(--fg);
 }
 .certificate-arrow:focus-visible,

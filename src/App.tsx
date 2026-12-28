@@ -95,6 +95,108 @@ const projects = [
   },
 ];
 
+type Certificate = {
+  image: string;
+  alt: string;
+  title: string;
+  date: string;
+};
+
+function DepthCarousel({ items }: { items: Certificate[] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || items.length < 2) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % items.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [items.length, paused]);
+
+  const offsetFor = (index: number) => {
+    const raw = index - activeIndex;
+    if (raw > items.length / 2) return raw - items.length;
+    if (raw < -items.length / 2) return raw + items.length;
+    return raw;
+  };
+
+  return (
+    <div
+      className="depth-carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setPaused(false);
+        }
+      }}
+      aria-label="Certificate carousel"
+    >
+      <div className="depth-carousel-stage">
+        {items.map((item, index) => {
+          const offset = offsetFor(index);
+          const distance = Math.abs(offset);
+          return (
+            <button
+              className={`certificate-card ${offset === 0 ? "active" : ""}`}
+              key={item.title}
+              type="button"
+              aria-label={`Show ${item.title} certificate`}
+              aria-current={offset === 0 ? "true" : undefined}
+              onClick={() => setActiveIndex(index)}
+              style={{
+                transform: `translateX(${offset * 24}%) translateZ(${-distance * 220}px) rotateY(${offset * -22}deg) scale(${1 - distance * 0.08})`,
+                zIndex: items.length - distance,
+                opacity: distance > 1 ? 0 : 1,
+                filter: distance > 0 ? "blur(1px)" : "none",
+                pointerEvents: distance > 1 ? "none" : "auto",
+              }}
+            >
+              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+              <span className="certificate-card-caption">
+                <strong>{item.title}</strong>
+                <small>{item.date}</small>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="certificate-controls">
+        <button
+          type="button"
+          className="certificate-arrow"
+          aria-label="Previous certificate"
+          onClick={() => setActiveIndex((activeIndex - 1 + items.length) % items.length)}
+        >
+          ←
+        </button>
+        <div className="certificate-dots" aria-label="Choose certificate">
+          {items.map((item, index) => (
+            <button
+              key={item.title}
+              type="button"
+              className={index === activeIndex ? "selected" : ""}
+              aria-label={`Show ${item.title}`}
+              aria-current={index === activeIndex ? "true" : undefined}
+              onClick={() => setActiveIndex(index)}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          className="certificate-arrow"
+          aria-label="Next certificate"
+          onClick={() => setActiveIndex((activeIndex + 1) % items.length)}
+        >
+          →
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function readTheme(): Theme {
   try {
     return localStorage.getItem("theme") === "light" ? "light" : "dark";
@@ -253,6 +355,7 @@ export default function App() {
               <a href="#home">Home</a>
               <a href="#skills">Skills</a>
               <a href="#projects">Portfolio</a>
+              <a href="#certifications">Certifications</a>
               <a href="#contact">Contact</a>
               <button
                 type="button"
@@ -397,6 +500,37 @@ export default function App() {
               </article>
             ))}
           </div>
+        </section>
+        <section id="certifications" className="certifications">
+          <div className="sh rv">
+            <div>
+              <p className="mono">03 / CERTIFICATIONS</p>
+              <h2>Certifications</h2>
+            </div>
+            <p className="mono">CISCO NETWORKING ACADEMY</p>
+          </div>
+          <DepthCarousel
+            items={[
+              {
+                image: "/certificates/html-essentials.webp",
+                alt: "Cisco Networking Academy HTML Essentials certificate awarded to Renzo Duard Cabaya on July 31, 2026",
+                title: "HTML Essentials",
+                date: "31 Jul 2026",
+              },
+              {
+                image: "/certificates/javascript-essentials-1.webp",
+                alt: "Cisco Networking Academy JavaScript Essentials 1 certificate awarded to Renzo Duard Cabaya on July 29, 2026",
+                title: "JavaScript Essentials 1",
+                date: "29 Jul 2026",
+              },
+              {
+                image: "/certificates/operating-systems-basics.webp",
+                alt: "Cisco Networking Academy Operating Systems Basics certificate awarded to Renzo Duard Cabaya on July 30, 2026",
+                title: "Operating Systems Basics",
+                date: "30 Jul 2026",
+              },
+            ]}
+          />
         </section>
         <section id="contact" className="contact">
           <div className="cg">

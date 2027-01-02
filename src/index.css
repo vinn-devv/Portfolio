@@ -3396,7 +3396,7 @@ section:not(.hero) {
   color: var(--fg);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 12px;
   box-shadow: 0 14px 42px rgb(0 0 0 / 12%);
   cursor: pointer;
   transition:
@@ -3550,7 +3550,7 @@ section:not(.hero) {
   }
   .certificate-card {
     width: 88%;
-    border-radius: 16px;
+    border-radius: 12px;
   }
   .certificate-card-caption {
     gap: 8px;

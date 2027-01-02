@@ -583,6 +583,12 @@ export default function App() {
                 title: "Web Development Webinar",
                 date: "Certificate of Participation",
               },
+              {
+                image: "/certificates/tesda-installing-configuring-computer-systems.webp",
+                alt: "TESDA Online Program Certificate of Completion for Installing and Configuring Computer Systems awarded to Renzo Duard Paredes Cabaya on September 22, 2026",
+                title: "Installing and Configuring Computer Systems",
+                date: "TESDA · September 22, 2026",
+              },
             ]}
           />
         </section>

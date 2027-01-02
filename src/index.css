@@ -3378,14 +3378,14 @@ section:not(.hero) {
   display: grid;
   place-items: center;
   width: 100%;
-  height: clamp(280px, 48vw, 620px);
+  height: clamp(260px, 42vw, 560px);
   transform-style: preserve-3d;
   overflow: visible;
 }
 
 .certificate-card {
   position: absolute;
-  width: min(88%, 1080px);
+  width: min(72%, 760px);
   aspect-ratio: 1.414 / 1;
   padding: 0;
   overflow: hidden;
@@ -3536,7 +3536,7 @@ section:not(.hero) {
 
 @media (max-width: 860px) {
   .depth-carousel-stage {
-    height: clamp(250px, 54vw, 430px);
+    height: clamp(240px, 48vw, 360px);
   }
   .certificate-card-caption {
     opacity: 1;
@@ -3546,10 +3546,10 @@ section:not(.hero) {
 
 @media (max-width: 560px) {
   .depth-carousel-stage {
-    height: 245px;
+    height: 250px;
   }
   .certificate-card {
-    width: 94%;
+    width: 88%;
     border-radius: 16px;
   }
   .certificate-card-caption {
